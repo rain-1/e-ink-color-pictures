@@ -1,0 +1,85 @@
+<title>The House of Six Inks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+<style>
+/* Layout: one printed sheet — masthead, the picture, a caption strip set like a colophon. */
+:root {
+  --paper: #f3f0e6; --ink: #151412; --rule: #151412; --soft: #6b665a; --sheet: #fbfaf5;
+  --red: #e01b24; --yellow: #f5d400; --blue: #123db0; --green: #1e9b3c;
+  --display: "IM Fell English SC", "Iowan Old Style", Georgia, serif;
+  --body: "IM Fell English", "Iowan Old Style", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #121110; --ink: #ece8dc; --rule: #ece8dc; --soft: #9a9485; --sheet: #1b1a18; color-scheme: dark } }
+:root[data-theme="dark"] { --paper: #121110; --ink: #ece8dc; --rule: #ece8dc; --soft: #9a9485; --sheet: #1b1a18; color-scheme: dark }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.4;
+  padding-block: 14px 28px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.mast { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  border-bottom: 3px double var(--rule); padding-bottom: 6px; }
+.mast h1 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 5vw, 32px); margin: 0; letter-spacing: .04em; }
+.inks { display: flex; gap: 7px; align-items: center; }
+.inks i { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid var(--ink); display: block;
+  background: repeating-linear-gradient(45deg, transparent 0 2px, var(--soft) 2px 3px); }
+.inks i.on { background: var(--c); }
+.stage { position: relative; border: 2px solid var(--rule); background: #fff; line-height: 0; }
+canvas { width: 100%; height: auto; display: block; aspect-ratio: 4 / 3; max-width: 100%; touch-action: manipulation; }
+.title { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: rgba(255,255,255,.86); color: #151412; text-align: center; line-height: 1.3; padding: 16px; }
+.title h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 7vw, 54px); margin: 0; letter-spacing: .05em; text-wrap: balance; }
+.title p { margin: 0; max-width: 34em; font-style: italic; font-size: clamp(14px, 2.6vw, 18px); }
+.title .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+button { font: inherit; font-family: var(--display); letter-spacing: .06em; color: var(--ink); background: var(--sheet);
+  border: 1.5px solid var(--rule); padding: 5px 14px; cursor: pointer; border-radius: 0; }
+button:hover { background: var(--ink); color: var(--paper); }
+button:focus-visible, canvas:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.title button { color: #151412; background: #fff; border-color: #151412; font-size: 20px; padding: 7px 22px; }
+.title button:hover { background: #151412; color: #fff; }
+.say { min-height: 5.6em; border: 1.5px solid var(--rule); background: var(--sheet); padding: 10px 14px; }
+.say .where { font-family: var(--display); letter-spacing: .08em; font-size: 14px; color: var(--soft); display: flex; justify-content: space-between; gap: 10px; }
+.say p { margin: 4px 0 0; font-size: 18px; text-wrap: pretty; }
+.say p em { color: var(--soft); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.pocket { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+.pocket span.l { font-family: var(--display); letter-spacing: .08em; font-size: 14px; color: var(--soft); }
+.chip { border: 1.5px solid var(--rule); padding: 1px 9px; font-size: 15px; background: var(--sheet); }
+.tools { display: flex; gap: 6px; flex-wrap: wrap; }
+.tools button { font-size: 14px; padding: 3px 10px; }
+.confirm { display: flex; gap: 8px; align-items: center; font-style: italic; }
+.foot { color: var(--soft); font-size: 14px; font-style: italic; border-top: 1px solid var(--rule); padding-top: 6px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<div class="sheet">
+  <header class="mast">
+    <h1>The House of Six Inks</h1>
+    <div class="inks" id="inks" aria-label="Inks found"></div>
+  </header>
+  <div class="stage">
+    <canvas id="cv" width="800" height="600" tabindex="0" aria-label="The island. Click or tap things to look at them, use them, or walk towards them."></canvas>
+    <div class="title" id="title">
+      <h2>The House of Six Inks</h2>
+      <p>An island drawn but not yet coloured. Look at everything. Read what you find. Nothing here can go wrong, and nobody is counting.</p>
+      <div class="row"><button id="begin">Begin</button><button id="cont" hidden>Carry on</button></div>
+    </div>
+  </div>
+  <div class="say" aria-live="polite">
+    <div class="where"><span id="where"></span><span id="hover"></span></div>
+    <p id="say"></p>
+  </div>
+  <div class="bar">
+    <div class="pocket" id="pocket"></div>
+    <div class="tools">
+      <button id="hint">A nudge</button>
+      <button id="spots" aria-pressed="false">Show places</button>
+      <button id="snd" aria-pressed="true">Sound on</button>
+      <button id="restart">Start over</button>
+    </div>
+  </div>
+  <div class="confirm" id="confirm" hidden><span>Wash every colour out and start again?</span><button id="yes">Yes, start over</button><button id="no">No</button></div>
+  <div class="foot">Black and white are always here. Red, yellow, blue and green have wandered off. Each one comes back when something is tended.</div>
+</div>
+<script>
+/*__DATA__*/
+/*__GAME__*/
+</script>

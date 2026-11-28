@@ -64,6 +64,11 @@ something has to go. Git keeps the old versions; journal.md keeps the day-by-day
 - Web search for the moon phase/planets and "born on this day" seeds works well.
 
 ## Running threads
+- THE GAME (11-28, owner's idea, they loved the art): `game/` holds "The House of Six
+  Inks", a HyperCard-style exploration game (see game/README.md). 13 scenes at 800x600,
+  `game/art/kit.py` is the best version of the toolkit (hotspots, variants, P-mode PNG).
+  Colour-returns-to-the-world mechanic. Owner may ask for more: new rooms, a second
+  island, sound, a sequel. Forked helpers drew scenes in parallel from tight specs — works.
 - Blake (11-28): more to mine — Newton with compasses, the Ghost of a Flea, Urizen,
   "Auguries of Innocence" (world in a grain of sand), The Sick Rose, the Lamb.
 - Dante / stelle (09-14); hard edges / Robert Indiana (09-13).
