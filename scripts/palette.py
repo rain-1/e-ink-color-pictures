@@ -133,7 +133,7 @@ def sheet(day_dir: Path, out: Path, preview: bool = True):
             for src, dst in lut.items():
                 a[(a == src).all(-1)] = dst
             im = Image.fromarray(a)
-        im = im.resize((tw, th), Image.NEAREST)
+        im = im.resize((tw, th), Image.BOX)  # box, not nearest: 1px screens must average, not alias
         canvas.paste(im, (pad + n * (tw + pad), pad))
     canvas.save(out)
     print("wrote", out)
