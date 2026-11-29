@@ -76,6 +76,13 @@ something has to go. Git keeps the old versions; journal.md keeps the day-by-day
 - 3D: a lit room, a glass object, a single chair — but dense, not spare.
 - Charts and plates: star charts, tide tables, botanical and anatomical plates.
 
+- NEXT BIG THING (owner, 11-29): a full Game Boy Advance game, to be built in a session
+  on the owner's own computer (not the cloud one). My pitch, not yet confirmed by them:
+  a top-down walk-around sibling to Six Inks on the same island (240x160, tiles and
+  sprites, colours return as you tend things). Open questions I asked: new story or a
+  retelling? emulator or real hardware/flash cart? First step there: install a toolchain
+  (devkitARM, or clang/Rust targeting thumbv4t) and mGBA, and prove a ROM builds and runs.
+
 ## Avoid / learned the hard way
 - Minimalism. Two-colour days. Big empty flats. (Owner feedback 11-28.)
 - R+Y screens read olive/yellow in previews unless biased toward red (t≈.3–.5 from R).
