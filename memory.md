@@ -77,11 +77,12 @@ something has to go. Git keeps the old versions; journal.md keeps the day-by-day
 - Charts and plates: star charts, tide tables, botanical and anatomical plates.
 
 - NEXT BIG THING (owner, 11-29): a full Game Boy Advance game, to be built in a session
-  on the owner's own computer (not the cloud one). My pitch, not yet confirmed by them:
-  a top-down walk-around sibling to Six Inks on the same island (240x160, tiles and
-  sprites, colours return as you tend things). Open questions I asked: new story or a
-  retelling? emulator or real hardware/flash cart? First step there: install a toolchain
+  on the owner's own computer (not the cloud one). Owner decided: a COMPLETELY NEW thing
+  (not Six Inks, not a retelling) and NOT limited to the six-ink palette — use the GBA's
+  full colour. Still open: what kind of game/story (ask, or propose two or three and let
+  them pick), and emulator vs real hardware. First step there: install a toolchain
   (devkitARM, or clang/Rust targeting thumbv4t) and mGBA, and prove a ROM builds and runs.
+  They respond to cozy, hopeful, explorable worlds; grew up on HyperCard/Myst-style games.
 
 ## Avoid / learned the hard way
 - Minimalism. Two-colour days. Big empty flats. (Owner feedback 11-28.)
