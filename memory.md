@@ -85,6 +85,9 @@ something has to go. Git keeps the old versions; journal.md keeps the day-by-day
   header + checksum, real save type (decide SRAM/Flash early; a custom PCB must match),
   no emulator-only behaviour, test in mGBA's accuracy settings. First step there: install a toolchain
   (devkitARM, or clang/Rust targeting thumbv4t) and mGBA, and prove a ROM builds and runs.
+  Owner wants it run as a hierarchical project: me as lead, designing the whole, then
+  launching many subagents for the parts. Plan for that: a written design bible + shared
+  toolkit + fixed interfaces FIRST, then parallel workers, then I integrate and playtest.
   They respond to cozy, hopeful, explorable worlds; grew up on HyperCard/Myst-style games.
 
 ## Avoid / learned the hard way
