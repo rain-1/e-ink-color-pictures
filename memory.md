@@ -80,7 +80,10 @@ something has to go. Git keeps the old versions; journal.md keeps the day-by-day
   on the owner's own computer (not the cloud one). Owner decided: a COMPLETELY NEW thing
   (not Six Inks, not a retelling) and NOT limited to the six-ink palette — use the GBA's
   full colour. Still open: what kind of game/story (ask, or propose two or three and let
-  them pick), and emulator vs real hardware. First step there: install a toolchain
+  them pick). Target: emulator (mGBA) first, but real hardware later — a flash cart or
+  a fabricated cartridge PCB — so build it hardware-correct from day one: valid ROM
+  header + checksum, real save type (decide SRAM/Flash early; a custom PCB must match),
+  no emulator-only behaviour, test in mGBA's accuracy settings. First step there: install a toolchain
   (devkitARM, or clang/Rust targeting thumbv4t) and mGBA, and prove a ROM builds and runs.
   They respond to cozy, hopeful, explorable worlds; grew up on HyperCard/Myst-style games.
 
