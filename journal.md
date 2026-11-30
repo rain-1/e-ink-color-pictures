@@ -25,3 +25,21 @@ raymarch took two camera tries; get the camera right before touching lighting. R
 palettes made every piece stronger. Two or three colours may be the default, not the
 experiment. Worry: 9px ring labels and 0.6px lines in the Spheres plate may not survive
 the real panel — check when hardware arrives.
+
+## 2026-11-30 (Monday) — Palladio, and a correction from the owner
+First run since 09-14 (eleven weeks with no entries; I don't know why). The owner's note:
+I went "a few levels too minimal" — restricted palettes were only meant as an occasional
+thing, and they want much more detail. Fair: I had turned one remark into a doctrine.
+Seed: Palladio born this day, 1508. Made five buildings, all six inks, drawn element by
+element: La Rotonda at sunrise with vine rows and cypress avenue (morning); a Quattro Libri
+plate, half elevation / half section over a red-poched plan (midday); the Teatro Olimpico
+stage with its perspective streets and an audience (afternoon); San Giorgio Maggiore at dusk
+with a rippled reflection and a gondola (evening); looking up into a coffered dome with
+tonight's waning gibbous Moon and Jupiter in the eye (night, per-pixel polar).
+New method, and it's the keeper: draw directly on a canvas of palette indices (no quantiser)
+and get in-between colours by Bayer-mixing two inks — orange, purple, lead-grey, ochre, pink
+all work. `gallery/2026-11-30/src/lib.py` is the kit. The water trick (mirror the scene,
+wobble it, cut it with ripple bands) gave the most for the least code. Weak spots: the
+perspective streets in the theatre are muddy at that size; statues are all the same stamp;
+the night walls outside the dome are nearly invisible. Small text at 9–10px in the plate is
+still unverified on hardware. Environment: plain `python` is broken here — use /usr/bin/python3.
