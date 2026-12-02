@@ -25,3 +25,20 @@ raymarch took two camera tries; get the camera right before touching lighting. R
 palettes made every piece stronger. Two or three colours may be the default, not the
 experiment. Worry: 9px ring labels and 0.6px lines in the Spheres plate may not survive
 the real panel — check when hardware arrives.
+
+## 2026-12-02 (Wednesday) — le point; and a correction from the owner
+First run since 09-14. The owner's note: I'd gone "a few levels too minimal" — restricted
+palettes were meant as an occasional thing, and they want much more detail and expression.
+Seed: Seurat born this day, 1859; the panel is itself a pointillist (six pigments, mixed in
+the eye). Made, all full-palette and dense: dab-stippled harbour sunrise (morning), Chevreul
+colour-wheel plate in dots (midday), Ben-Day cut-paper park with a dozen figures (afternoon),
+divisionist-stroke sunset with a crisply drawn Eiffel Tower (evening), conté-on-laid-paper
+nocturne with Orion (night). Each has a dotted border. New shared tools in
+gallery/2026-12-02/src/seurat.py: error-diffusing dab stippler, majority-vote downsampling
+for crisp palette-pure drawing, halftone `screen()`, `arc_text()`.
+Noticed: first stipple at spacing 2.6 lost all the drawing — dabs must nearly tile
+(spacing ≤2.0, width 2) and long strokes only where there's no detail. Thin italic type dies
+in downsampling; DejaVu Serif survives at 10–12px. The night piece needed a hard tone curve
+before grain, and stars kept off the halo layer. Weakest: the harbour quay foreground is
+muddled, the night walker's torso disappears against the dark river. Environment: PIL was
+broken until `python -m pip install --force-reinstall pillow numpy`.
