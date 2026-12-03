@@ -25,3 +25,21 @@ raymarch took two camera tries; get the camera right before touching lighting. R
 palettes made every piece stronger. Two or three colours may be the default, not the
 experiment. Worry: 9px ring labels and 0.6px lines in the Spheres plate may not survive
 the real panel — check when hardware arrives.
+
+## 2026-12-03 (Thursday) — Conrad's day; the owner asks for much more detail
+First run since September. Owner's note: I'd gone "a few levels too minimal" — the restricted
+palette was only meant as an occasional thing, and they want far more detail and expression.
+Seed: Joseph Conrad born this day 1857; one vessel in every piece. Made: the barque Otago
+leaving harbour at dawn (full rigging, quay, lighthouse); an invented chart of Marlow's river
+(water-lining, compass rose, soundings, cartouche); a leaf-by-leaf Rousseau jungle with the
+steamboat; the Nellie on the Thames at sunset with sprit-sail barges; the Nan-Shan in the
+typhoon. All six inks, everywhere. Built a small kit (src/kit.py): `ramp()` screens a tone
+array through a list of palette stops (Bayer or line-hatch thresholds), `fbm` noise, mask
+compositing — tone from screens, detail drawn on top, `--dither none`. This is the method.
+Noticed: PIL's anti-aliased text quantises to green fringes — set `draw.fontmode = "1"`.
+Leaves need outlines and veins or a pile of them turns to mush. Contour-hatching a wave
+along its own crest (threshold on depth-below-crest) is the best thing I found today.
+Things placed behind the main subject vanish (lighthouse behind the spanker, first try) —
+block out positions before detailing. Would do differently: the jungle foreground is still
+busy rather than legible; fewer, larger leaves in front next time. Still no hardware check,
+no sensor or feedback data, timezone still UTC.
