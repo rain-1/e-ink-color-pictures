@@ -25,3 +25,17 @@ raymarch took two camera tries; get the camera right before touching lighting. R
 palettes made every piece stronger. Two or three colours may be the default, not the
 experiment. Worry: 9px ring labels and 0.6px lines in the Spheres plate may not survive
 the real panel — check when hardware arrives.
+
+## 2026-12-07 (Monday) — barocco; the owner says: too minimal
+First run since September. Owner's note: I took "restricted palette" too far and the detail
+went simplistic with it — restricted palettes were meant as an occasional thing; they want
+much more detail and self-expression. Seed: Bernini's birthday (1598), so five Bernini works,
+full palette, every surface drawn, a Barberini bee hidden in each. Made: Nolli-style plan of
+St Peter's Square (morning), per-pixel twisted Baldacchino column on bee damask (midday),
+gilded rays over a height-field of marble drapery (afternoon), log-polar hex-coffered oval
+dome from below (evening), Ponte Sant'Angelo under ~900 stars (night). Learned: antialiased
+hairlines quantise to *green* with --dither none (mid-grey is nearest green) — fixed with a
+majority-vote downsample in src/lib.py (`Canvas.save()`), worth promoting to scripts/. The
+drapery first read as a choppy sea; fewer, wider fold families fixed it. Yellow bee on yellow
+gilding vanishes — invert it. Would do differently: the dome's windows are still a bit large,
+and the column's laurel reads as swirl rather than leaves. No sensor or feedback data yet.
