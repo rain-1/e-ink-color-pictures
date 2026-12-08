@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Spectra 6 palette tools for the PaperColor (400x600).
 
-  palette.py quantize IN.png OUT.png [--dither fs|none|ordered] [--rotate]
+  palette.py quantize IN.png OUT.png [--dither fs|none|ordered|mix] [--rotate]
   palette.py check   IN.png                # exit 1 if not 400x600 / not on palette
   palette.py sheet   DIR --out sheet.png   # contact sheet of 1.png..5.png
   palette.py swatch  OUT.png               # the six colours, for reference
@@ -66,6 +66,26 @@ def quantize(img: Image.Image, dither: str = "fs", names=None) -> Image.Image:
         bayer = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 - 0.5
         noise = np.tile(bayer, (h // 4 + 1, w // 4 + 1))[:h, :w] * 48
         idx = _nearest((a + noise[:, :, None]).reshape(-1, 3)).reshape(h, w)
+    elif dither == "mix":
+        # Screen-tint dither: each pixel becomes a regular Bayer mix of the *two* palette
+        # colours whose connecting segment passes closest to it. Pure colours stay pure,
+        # in-between colours become clean print-like tints instead of speckle.
+        px = a.reshape(-1, 3)
+        n = len(PAL)
+        best = np.full(len(px), 1e18, dtype=np.float32)
+        ia = np.zeros(len(px), dtype=np.int64); ib = np.zeros(len(px), dtype=np.int64)
+        tt = np.zeros(len(px), dtype=np.float32)
+        for i in range(n):
+            for j in range(i + 1, n):
+                d = PAL[j] - PAL[i]
+                t = np.clip(((px - PAL[i]) @ d) / (d @ d), 0, 1)
+                dist = ((px - (PAL[i] + t[:, None] * d)) ** 2).sum(1)
+                m = dist < best - 1e-3
+                best[m] = dist[m]; ia[m] = i; ib[m] = j; tt[m] = t[m]
+        tt = np.where(tt < 0.10, 0, np.where(tt > 0.90, 1, tt))
+        b4 = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) + 0.5) / 16
+        thr = np.tile(b4, (h // 4 + 1, w // 4 + 1))[:h, :w].reshape(-1)
+        idx = np.where(tt > thr, ib, ia).reshape(h, w)
     else:  # Floyd–Steinberg
         idx = np.zeros((h, w), dtype=np.int64)
         buf = a.copy()
@@ -150,7 +170,7 @@ def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     q = sub.add_parser("quantize"); q.add_argument("inp"); q.add_argument("out")
-    q.add_argument("--dither", default="fs", choices=["fs", "none", "ordered"])
+    q.add_argument("--dither", default="fs", choices=["fs", "none", "ordered", "mix"])
     q.add_argument("--rotate", action="store_true")
     q.add_argument("--palette", help="comma-separated subset, e.g. black,red")
     c = sub.add_parser("check"); c.add_argument("inp")

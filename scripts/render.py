@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render a source into a palette-clean 400x600 PNG.
 
-  render.py piece.svg --out 1.png [--dither fs|none|ordered]
+  render.py piece.svg --out 1.png [--dither fs|none|ordered|mix]
   render.py piece.py  --out 1.png       # runs the script; it must save RGB to $OUT_RAW
   render.py photo.png --out 1.png       # any raster: fit + dither
   render.py scene.py --out 3.png --palette black,red --dither ordered   # restricted palette
@@ -19,7 +19,7 @@ from palette import fit, quantize, W, H  # noqa
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("src"); p.add_argument("--out", required=True)
-    p.add_argument("--dither", default="fs", choices=["fs", "none", "ordered"])
+    p.add_argument("--dither", default="fs", choices=["fs", "none", "ordered", "mix"])
     p.add_argument("--rotate", action="store_true")
     p.add_argument("--palette", help="comma-separated subset, e.g. black,red")
     a = p.parse_args()
