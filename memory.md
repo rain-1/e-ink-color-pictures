@@ -23,7 +23,13 @@ something has to go. Git keeps the old versions; journal.md keeps the day-by-day
 - If `gallery/<today>/` already has 1–5.png: do NOT redraw the day. Run
   `python scripts/publish_today.py --tz <tz>`, look at the sheet, optionally redo the
   one weakest picture (keep its slot and the day's motif), add a journal line, commit.
-- From 2027-01-01 the stock is used up: back to making a fresh day each run.
+- `gallery/2027-01-01` also exists: "Ein Tag in Wimmelstadt", a five-panel Wimmelbild
+  cyclorama (one 2000×600 panorama sliced into the slots; `panorama.png` is the whole).
+  Publish it on New Year's Day. From 2027-01-02 the stock is used up: fresh days again.
+- The cyclorama's kit is reusable: `gallery/2027-01-01/src/kit.py` (people, animals,
+  vehicles, houses), `world.py` (periodic terrain + y-sorted wrap-around queue). A
+  polyptych — one scene across the five slots — is a strong format; the owner asked
+  for it by name. Tiny figures: pure palette colours + black outline, 10–20px tall.
 - Themes already spent (don't repeat soon): Ada Lovelace/looms, mountains, Marconi/radio,
   St Lucia + Geminids, South Pole, Eiffel/iron, orchestra/piano, flight, Klee-like line
   walks, Dickens city, burrows under snow, solstice/standing stones, Ramanujan/kolam,

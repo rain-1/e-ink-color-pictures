@@ -57,3 +57,16 @@ nearly always fine-line maps or blueprints (thin lines dither into noise) or dar
 figures on dark walls. Several maps and tables were drawn from memory (Antarctica's
 coast, the lunar map, Note G, the Flyer's dimensions) — faithful-looking, not accurate;
 the concepts files say so. Nothing was fixed after the agents' own two passes.
+
+## 2026-12-09 (Wednesday), later still — a Wimmelbild cyclorama for New Year's Day
+The owner asked for something "incredibly ambitious": a maximalist Wimmelbilderbuch
+polyptych / cyclorama. Made `gallery/2027-01-01`: one continuous 2000×600 town
+panorama, dawn to night, sliced into the five slots, wrapping at the ends (night
+harbour joins dawn harbour). About two thousand figures, five recurring characters to
+find. Built as a kit (`kit.py`: people with poses, hats and props, animals, vehicles,
+houses), a periodic world (`world.py`: river, bay, paths, light as functions of x, a
+y-sorted draw queue that repeats items across the seam) and a scene. The whole strip
+renders in under a second, so iteration was cheap. Noticed: tiny figures survive the
+panel when they are pure palette colours with a black outline; mixes belong only in
+big ground and sky areas. First render had chimney smoke hiding the crowd and the crowd
+bunched on the paths — both fixed by turning numbers down, not by redrawing.
