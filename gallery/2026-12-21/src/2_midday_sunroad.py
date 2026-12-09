@@ -34,9 +34,8 @@ for dec_d, name in ARCS:
             for j in range(12): a = j * math.pi / 6; c.line([(x + 6 * math.cos(a), y + 6 * math.sin(a)), (x + 10 * math.cos(a), y + 10 * math.sin(a))], Y, 0.9)
             c.circ(x, y, 5.6, Y, K, 0.8); c.text(x, y + 19, str(12 + hr), 10, Y, F)
         else: c.circ(x, y, 2.5 if abs(dec_d) > 23 or dec_d == 0 else 1.9, WH, B, 0.5)
-    alt, az = altaz(dec, 0)
-    x, y = XY(alt, 0)
-    if not today: c.poly([(x - 34, y - 14), (x + 34, y - 14), (x + 34, y - 4), (x - 34, y - 4)], B); c.text(x, y - 9, name, 9.5, WH, F)
+    x, y = XY(*altaz(dec, math.radians(9.5 if dec_d > 15 else 8)))
+    if not today: c.poly([(x - 4, y - 16), (x + 62, y - 16), (x + 62, y - 5), (x - 4, y - 5)], B); c.text(x, y - 10, name, 9.5, WH, F, "lm")
 # hour lines joining the same hour across the year
 for hr in range(-7, 8):
     pts = []
@@ -54,17 +53,17 @@ for N in range(0, 366, 3):
 c.line(an + [an[0]], K, 3.0); c.line(an + [an[0]], R, 1.8)
 for N in (0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334): c.circ(*an[N // 3], 2.2, WH, R, 0.6)
 # shortest and longest day, set out as spans along the horizon
-for dec_d, y, col, t in ((-23.44, HZ + 13, Y, "7 h 44 m"), (23.44, HZ + 27, WH, "16 h 44 m")):
+for dec_d, y, col, t in ((-23.44, HZ + 13, Y, ""), (23.44, HZ + 27, WH, "")):
     H0 = math.acos(-math.tan(LAT) * math.tan(math.radians(dec_d))); a0 = altaz(math.radians(dec_d), H0)[1]
+    hh = 2 * math.degrees(H0) / 15; t = f"{int(hh)} h {int(round((hh - int(hh)) * 60)):02d} m"
     c.line([(200 - a0 * 1.5, y), (200 + a0 * 1.5, y)], col, 1.4)
     for sg in (-1, 1): c.line([(200 + sg * a0 * 1.5, y - 4), (200 + sg * a0 * 1.5, y + 4)], col, 1.4); c.line([(200 + sg * a0 * 1.5, y - 4), (200 + sg * a0 * 1.5, HZ)], col, 0.5)
-    c.poly([(170, y - 5), (230, y - 5), (230, y + 5), (170, y + 5)], B); c.text(200, y, t, 9.5, col, F)
+    c.poly([(172, y - 5), (228, y - 5), (228, y + 5), (172, y + 5)], B); c.text(200, y, t, 9.5, col, F)
 c.line([(0, HZ), (400, HZ)], WH, 2.0)
 for az, t in ((-90, "E"), (-45, "SE"), (0, "S"), (45, "SW"), (90, "W")):
     x = 200 + az * 1.5; c.line([(x, HZ - 5), (x, HZ + 5)], WH, 1.4)
-    if az: c.text(x, HZ + 44, t, 11, WH, F)
 # title block and the tilted Earth
-c.text(200, 22, "THE SUN'S ROAD", 17, WH, F, spacing=2.5); c.text(200, 44, "LATITUDE 52° NORTH · THE 21st OF EACH MONTH", 9.5, ICE, F)
+c.text(200, 22, "THE SUN'S ROAD", 17, WH, F, spacing=2.5); c.text(200, 44, "LATITUDE 52° N  ·  THE 21st OF EACH MONTH", 10.5, WH, F)
 c.line([(20, 58), (380, 58)], WH, 0.8); c.line([(20, 61), (380, 61)], WH, 0.4)
 ex, ey, er = 352, 104, 21
 for j in range(7): yy = ey - 18 + j * 6; c.line([(ex - 62, yy), (ex - er * math.sqrt(max(0, 1 - ((yy - ey) / er) ** 2)) - 3, yy)], Y, 0.7); c.line([(ex - 34, yy - 2), (ex - 30, yy), (ex - 34, yy + 2)], Y, 0.7)
@@ -74,10 +73,12 @@ c.line([(ex - 29 * math.sin(ta), ey - 29 * math.cos(ta)), (ex + 29 * math.sin(ta
 for lat_d, col in ((0, WH), (52, Y), (66.56, ICE)):
     la = math.radians(lat_d); cx0, cy0 = ex + er * math.sin(la) * math.sin(ta), ey - er * math.sin(la) * math.cos(ta); hw = er * math.cos(la)
     c.line([(cx0 - hw * math.cos(ta), cy0 + hw * math.sin(ta)), (cx0 + hw * math.cos(ta), cy0 - hw * math.sin(ta))], col, 0.8)
-c.text(48, 80, "23.4°", 9.5, WH, F); c.text(48, 92, "TILT", 9.5, ICE, F)
+c.text(ex, ey + 33, "TILT 23.4°", 9.5, WH, F)
+c.circ(22, 78, 5, Y, K, 0.8); c.text(34, 78, "TODAY, 21 DECEMBER", 9.5, Y, F, "lm")
+c.line([(14, 94), (30, 94)], R, 2); c.text(34, 94, "SUN AT CLOCK NOON (WIDTH ×3)", 9.5, WH, F, "lm")
 # ---- below the horizon line: the same country in white line, and the year's daylight as a ribbon
-g1 = [(x, 508 - 16 * math.sin(x * 0.012 + 1) - 5 * math.sin(x * 0.05)) for x in range(-5, 410, 5)]
-c.poly(g1 + [(405, 560), (-5, 560)], DB); c.line(g1, WH, 1.0)
+g1 = [(x, 520 - 16 * math.sin(x * 0.012 + 1) - 5 * math.sin(x * 0.05)) for x in range(-5, 410, 5)]
+c.poly(g1 + [(405, 572), (-5, 572)], DB); c.line(g1, WH, 1.0)
 for i in range(1, 6): c.line([(x, y + i * 8 + 2 * math.sin(x * 0.06 + i)) for x, y in g1], PALE, 0.5)
 def house(x, y, w, h):
     c.poly([(x, y), (x, y - h), (x + w / 2, y - h - w * 0.45), (x + w, y - h), (x + w, y)], B, WH, 0.8); c.poly([(x + w * 0.35, y - h * 0.3), (x + w * 0.65, y - h * 0.3), (x + w * 0.65, y - h * 0.75), (x + w * 0.35, y - h * 0.75)], Y)
@@ -90,11 +91,13 @@ for x in (20, 44, 70, 150, 174, 360, 384):
     for k in range(9): a = -1.57 + (k - 4) * 0.33; c.line([(x, y - 12 - (k % 3) * 2), (x + 13 * math.cos(a), y - 16 + 13 * math.sin(a))], WH, 0.5)
 for x, h in ((100, 24), (112, 17), (124, 21)): c.poly(smooth([(x - 3, gy(x) + 1), (x - 3.4, gy(x) - h * 0.6), (x - 1, gy(x) - h), (x + 3, gy(x) - h * 0.7), (x + 3.4, gy(x) + 1)], 4), B, WH, 0.8)   # three old stones
 lantern(c, 138, gy(138) - 7, 1.2, frame=WH)
-rb = 566                                                      # daylight ribbon: one column per month
+for az, t in ((-90, "E"), (-45, "SE"), (0, "S"), (45, "SW"), (90, "W")):
+    x = 200 + az * 1.5; c.poly([(x - 10, HZ + 36), (x + 10, HZ + 36), (x + 10, HZ + 49), (x - 10, HZ + 49)], B); c.text(x, HZ + 42.5, t, 11, WH, F)
+rb = 562                                                      # daylight ribbon: one column per month
 c.text(200, rb - 1, "HOURS OF DAYLIGHT, JANUARY TO DECEMBER", 9.5, WH, F)
 for m in range(12):
     N = 15 + m * 30.4; dec = math.radians(23.44) * math.sin(2 * math.pi * (N - 80) / 365.0)
     hrs = 2 * math.degrees(math.acos(-math.tan(LAT) * math.tan(dec))) / 15; x0 = 14 + m * 31.2
-    c.poly([(x0, rb + 8), (x0 + 28, rb + 8), (x0 + 28, rb + 30), (x0, rb + 30)], K, WH, 0.6)
-    c.poly([(x0 + 1, rb + 29.5 - 21 * hrs / 24), (x0 + 27, rb + 29.5 - 21 * hrs / 24), (x0 + 27, rb + 29.5), (x0 + 1, rb + 29.5)], Y if m != 11 else OR)
+    c.poly([(x0, rb + 7), (x0 + 28, rb + 7), (x0 + 28, rb + 36), (x0, rb + 36)], K, WH, 0.6)
+    c.poly([(x0 + 1, rb + 35.5 - 28 * hrs / 24), (x0 + 27, rb + 35.5 - 28 * hrs / 24), (x0 + 27, rb + 35.5), (x0 + 1, rb + 35.5)], Y if m != 11 else OR)
 c.save()

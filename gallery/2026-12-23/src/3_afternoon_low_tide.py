@@ -125,7 +125,7 @@ for (x, y, r) in ((30, 380, 12), (210, 372, 10), (290, 548, 14), (74, 590, 16), 
 for _ in range(60):
     x, y = random.uniform(0, 400), random.uniform(WB + 10, 600)
     if abs(x - ch(y)) > 30 + (y - WB) * 0.2: c.ell(x, y, 1.7, 1.0, random.uniform(0, 3), WH, K, 0.3)
-dx, dy = 196, 432
+dx, dy = 232, 446
 for k in range(10): c.ell(dx - 12 - k * 9, dy + 1 + (k % 2) * 3 + k * 2.2, 2, 1, 0, DG)
 c.line([(dx - 3, dy), (dx - 2, dy - 12)], K, 2.4); c.line([(dx + 3, dy), (dx + 2, dy - 12)], K, 2.4)
 c.poly([(dx - 4.5, dy - 11), (dx + 4.5, dy - 11), (dx + 7, dy - 25), (dx - 1, dy - 28)], Y, K, 0.5); c.circ(dx + 5, dy - 30.5, 3.4, PK, K, 0.4); c.poly([(dx + 1.5, dy - 32), (dx + 8.5, dy - 32), (dx + 6, dy - 36), (dx + 3, dy - 36)], R, K, 0.3)

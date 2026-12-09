@@ -2,7 +2,7 @@
 import math, random
 from common import *
 c = C(WH)
-INK = mix(K, B, 0.25); ROSE = mix(R, WH, 0.55); PALEY = mix(Y, WH, 0.25)
+INK = mix(K, B, 0.25); ROSE = mix(R, WH, 0.55); PALEY = Y
 for m, w in ((6, 1.6), (10, 0.6)): c.line([(m, m), (400 - m, m), (400 - m, 600 - m), (m, 600 - m), (m, m)], INK, w)
 c.text(200, 24, "ASTRONOMIA NOVA", 14, INK, SERB, spacing=3)
 c.text(200, 39, "the motion of the star Mars  ·  MDCIX", 9.5, R, SER)
@@ -21,7 +21,7 @@ for d in range(0, 360, 2):
 for k in range(12):
     a = -math.radians(k * 30 + 15); a0 = -math.radians(k * 30)
     c.line([(CX + (A + 15) * math.cos(a0), CY + (A + 15) * math.sin(a0)), (CX + (A + 31) * math.cos(a0), CY + (A + 31) * math.sin(a0))], INK, 0.6)
-    c.text(CX + (A + 23) * math.cos(a), CY + (A + 23) * math.sin(a), chr(0x2648 + k), 11.5, R if k % 3 == 0 else INK, SAN)
+    c.text(CX + (A + 23) * math.cos(a), CY + (A + 23) * math.sin(a), chr(0x2648 + k), 12.5, R if k % 3 == 0 else K, "DejaVuSans-Bold.ttf")
 # the eccentric circle, dotted — what everyone before him assumed
 for i in range(120):
     a = i * 6.2832 / 120; c.circ(CX + A * math.cos(a), CY + A * math.sin(a), 0.7, B)
@@ -54,8 +54,7 @@ c.line([(FX - 4, CY + 3), (FX, CY + 5.2), (FX + 4, CY + 3)], K, 0.7); c.line([(F
 F2 = CX + A * E
 c.line([(F2 - 4, CY - 4), (F2 + 4, CY + 4)], INK, 0.9); c.line([(F2 - 4, CY + 4), (F2 + 4, CY - 4)], INK, 0.9); c.circ(F2, CY, 5.5, None, INK, 0.5)
 c.text(F2, CY + 14, "empty focus", 9, INK, SER); c.text(FX + 6, CY + 30, "SOL", 9.5, R, SERB)
-c.text(CX + 4, CY - Bm + 12, "aphelion: slowest  →", 9, B, SAN, anchor="lm") if False else None
-c.text(CX + 56, CY - 62, "slow, far", 9, B, SER); c.text(CX - 94, CY - 78, "swift,", 9, B, SER); c.text(CX - 94, CY - 67, "near", 9, B, SER)
+c.text(CX + 56, CY - 62, "slow, far", 9.5, K, SERB); c.text(CX - 96, CY - 76, "swift,", 9.5, K, SERB); c.text(CX - 96, CY - 64, "near", 9.5, K, SERB)
 c.text(CX, CY + A + 44, "EQUAL AREAS IN EQUAL TIMES", 9.5, INK, SERB, spacing=1.6)
 # ---- lower left: the third law, six planets on one line
 PL = [("☿", 0.387, 0.241, GREY), ("♀", 0.723, 0.615, ORG), ("♁", 1.0, 1.0, B), ("♂", 1.524, 1.881, R), ("♃", 5.203, 11.86, mix(ORG, BRN, 0.4)), ("♄", 9.537, 29.46, mix(Y, BRN, 0.4))]

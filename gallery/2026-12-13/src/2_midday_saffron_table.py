@@ -60,14 +60,14 @@ c.poly([Bd(-100, -112), Bd(100, -112), Bd(100, 112), Bd(-100, 112)], WOOD, K, 0.
 for i in range(34):
     u = -98 + i * 5.9; c.line([Bd(u + 2 * math.sin(v * 0.05 + i), v) for v in range(-110, 111, 10)], mix(WOOD, K, 0.35) if i % 3 else mix(WOOD, Y, 0.4), 0.5)
 c.poly([Bd(-90, -102), Bd(90, -102), Bd(92, 100), Bd(-88, 104)], WH, ICE, 0.6)                                 # baking paper
-for k in range(6): c.line([Bd(-90 + k * 36, -102), Bd(-88 + k * 36, 102)], PALE if False else mix(B, WH, 0.85), 0.5)
+for k in range(6): c.line([Bd(-90 + k * 36, -102), Bd(-88 + k * 36, 102)], mix(B, WH, 0.85), 0.5)
 def bun(x, y, s, ang):
-    d = 11.5 * s; half = []
+    d = 12.5 * s; half = []
     for i in range(46):
-        f = i / 45 * 2.25 * math.pi; r = d * (1 - 0.74 * f / (2.25 * math.pi)); half.append((d + r * math.cos(math.pi + f), r * math.sin(math.pi + f)))
+        f = i / 45 * 2.25 * math.pi; r = d * (1 - 0.7 * f / (2.25 * math.pi)); half.append((d + r * math.cos(math.pi + f), r * math.sin(math.pi + f)))
     pts = [(-px, -py) for px, py in reversed(half)] + half[1:]
     ca, sa = math.cos(ang), math.sin(ang); T = lambda p, ox=0, oy=0: (x + p[0] * ca - p[1] * sa + ox, y + p[0] * sa + p[1] * ca + oy)
-    w = 8.6 * s
+    w = 6.4 * s
     c.taper([T(p, 2.5, 3.5) for p in pts], w + 1, w + 1, mix(B, WH, 0.6))                                        # shadow on the paper
     c.taper([T(p) for p in pts], w + 1.8, w + 1.8, BR); c.taper([T(p) for p in pts], w, w, SAF)
     c.taper([T(p, 1.2, 1.4) for p in pts], w * 0.5, w * 0.5, OR); c.taper([T(p, -1.1, -1.2) for p in pts], w * 0.3, w * 0.3, Y)
