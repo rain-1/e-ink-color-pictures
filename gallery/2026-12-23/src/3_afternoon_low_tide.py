@@ -87,11 +87,11 @@ def boat(x, y, L, heel, hull, name, mast=150):
     ca, sa = math.cos(heel), math.sin(heel)
     P = lambda u, v: (x + u * ca - v * sa, y + u * sa + v * ca)
     c.ell(x + 6, y + 6, L * 0.56, 6, 0, DG)
-    c.line([P(-L * 0.1, -L * 0.34), P(-L * 0.1, -mast)], K, 2.4); c.line([P(-L * 0.1 - 0.8, -L * 0.34), P(-L * 0.1 - 0.8, -mast)], OR, 0.7)
+    c.line([P(-L * 0.1, -L * 0.34), P(-L * 0.1, -mast)], K, 2.4); c.line([P(-L * 0.1 - 1.6, -L * 0.34), P(-L * 0.1 - 1.6, -mast)], WH, 1.0); c.line([P(-L * 0.1 + 1.6, -L * 0.34), P(-L * 0.1 + 1.6, -mast)], OR, 0.8)
     c.line([P(-L * 0.1, -mast * 0.55), P(L * 0.42, -mast * 0.5)], K, 2.0)
     c.poly([P(-L * 0.08, -mast * 0.55 + 2), P(L * 0.4, -mast * 0.5 + 2), P(L * 0.4, -mast * 0.5 + 9), P(-L * 0.08, -mast * 0.55 + 9)], BR, K, 0.5)   # furled sail
     for k in range(6): c.line([P(-L * 0.04 + k * L * 0.075, -mast * 0.55 + 1), P(-L * 0.04 + k * L * 0.075, -mast * 0.54 + 10)], WH, 0.5)
-    c.line([P(-L * 0.1, -mast), P(L * 0.5, -L * 0.3)], K, 0.5); c.line([P(-L * 0.1, -mast), P(-L * 0.5, -L * 0.3)], K, 0.5)
+    c.line([P(-L * 0.1, -mast), P(L * 0.5, -L * 0.3)], WH, 0.6); c.line([P(-L * 0.1, -mast), P(-L * 0.5, -L * 0.3)], WH, 0.6)
     c.poly([P(-L * 0.1, -mast + 2), P(-L * 0.1 - 12, -mast + 5), P(-L * 0.1, -mast + 8)], R, K, 0.3)
     hullp = [P(-L * 0.5, -L * 0.3), P(L * 0.52, -L * 0.32), P(L * 0.4, -L * 0.08), P(L * 0.22, 0), P(-L * 0.3, 0), P(-L * 0.46, -L * 0.12)]
     c.poly(hullp, hull, K, 0.9)
@@ -102,14 +102,14 @@ def boat(x, y, L, heel, hull, name, mast=150):
     for k in range(3): c.poly([P(-L * 0.19 + k * L * 0.1, -L * 0.43), P(-L * 0.12 + k * L * 0.1, -L * 0.43), P(-L * 0.12 + k * L * 0.1, -L * 0.35), P(-L * 0.19 + k * L * 0.1, -L * 0.35)], DB)
     c.rtext(*P(L * 0.2, -L * 0.185), name, 9.5, WH, -math.degrees(heel), font="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
     c.line([P(-L * 0.36, -L * 0.2), P(-L * 0.4, 4)], BR, 2.4)                                                               # a beaching leg
-    for k in range(4): c.circ(*P(-L * 0.3 + k * L * 0.16, -L * 0.2), 3.2, [OR, R, WH, OR][k], K, 0.5)                        # fenders
+    for k in range(3): c.circ(*P(-L * 0.4 + k * L * 0.1, -L * 0.17), 3.2, [OR, WH, OR][k], K, 0.5)                        # fenders
     return P
 P1 = boat(128, 470, 150, -0.16, B, "COLD MOON", 170)
 P2 = boat(330, 400, 92, 0.2, R, "LEVERET", 110)
 # moorings: chains from the rings down across the mud, an anchor, a rowing boat
 def chain(p, q, sag, col=K):
     pts = [(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t + sag * math.sin(math.pi * t) ** 0.8 * (1 - 0.3 * t)) for t in [i / 30 for i in range(31)]]
-    for a, b in zip(pts[::2], pts[1::2]): c.line([a, b], col, 1.3)
+    for a, b in zip(pts[::2], pts[1::2]): c.line([a, b], WH, 2.2); c.line([a, b], col, 1.3)
     for a in pts[::2]: c.circ(a[0], a[1], 0.9, col)
 chain((40, QT + 40), P1(-70, -44), 110); chain((344, QT + 40), P2(46, -29), 40); chain(P1(78, -47), (236, 540), 30, DB)
 ax, ay = 240, 546
