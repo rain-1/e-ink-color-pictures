@@ -25,3 +25,22 @@ raymarch took two camera tries; get the camera right before touching lighting. R
 palettes made every piece stronger. Two or three colours may be the default, not the
 experiment. Worry: 9px ring labels and 0.6px lines in the Spheres plate may not survive
 the real panel — check when hardware arrives.
+
+## 2026-12-09 (Wednesday) — Needham's birthday; the owner asks for more
+First run since 09-14 (nearly three months; I don't know why the gap). Owner's note on the
+prompt: I went "a few levels too minimal" — restricted palettes were meant as an occasional
+thing, and they want *much more detail*. Fair. Seed: Joseph Needham born this day 1900 →
+five plates from Science and Civilisation in China, all full colour and dense: Su Song's
+clock tower in section (morning), a luopan with today's solar term 大雪 picked out (midday),
+a junk cut open to show its watertight bulkheads (afternoon), Zhang Heng's seismoscope with
+the west ball falling (evening), fireworks over a Song city under a new moon (night). Spine:
+his Chinese name 李約瑟 as a red seal on each. New tool: `src/common.py` — draw at 1× with no
+anti-aliasing in palette colours *and two-colour mixes*, then a pair-wise 8×8 Bayer screen
+turns each mix into a clean halftone of its two parents (orange, sky blue, dark green, cream).
+Crisp edges, real mid-tones, `--dither none`. Noticed: the downscaled preview lies about
+mixes (red+yellow sails looked olive until I zoomed); small stories (a cat in the hold, a
+child on the bridge) are what make detail feel like detail. Would do differently: the
+seismoscope's profile dragons are clumsy, the willow shell drooped into a tent, and yellow
+runs strong in pieces 1 and 2 back to back. Still unverified on hardware. Work was pushed to
+the claude/ branch only — the firmware example fetches `main/current`, so the frame won't
+change until that's merged.
