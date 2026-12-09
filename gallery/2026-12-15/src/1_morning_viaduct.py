@@ -7,9 +7,9 @@ c = C(vgrad([(0, WH), (0.2, mix(Y, WH, 0.7)), (0.42, mix(Y, WH, 0.4)), (0.6, WH)
 DECK = 188
 # sun, far hills in layers, mist between them
 c.circ(300, 150, 30, mix(Y, WH, 0.3)); c.circ(300, 150, 21, WH, Y, 0.8)
-for i, (base, amp, col, ln) in enumerate(((270, 34, PALE, ICE), (300, 40, ICE, B), (336, 44, mix(B, WH, 0.35), B))):
+for i, (base, amp, col, ln) in enumerate(((270, 34, PALE, ICE), (300, 40, ICE, B), (336, 44, mix(B, WH, 0.35), B), (392, 46, mix(mix(B, G, 0.6), WH, 0.25), DG), (452, 40, mix(G, K, 0.25), K))):
     f = lambda x: base - amp * (0.5 + 0.3 * math.sin(x * 0.018 + i * 2) + 0.2 * math.sin(x * 0.05 + i))
-    c.poly([(x, f(x)) for x in range(-2, 404, 3)] + [(402, 460), (-2, 460)], col); c.line([(x, f(x)) for x in range(-2, 404, 3)], ln, 0.6)
+    c.poly([(x, f(x)) for x in range(-2, 404, 3)] + [(402, 530), (-2, 530)], col); c.line([(x, f(x)) for x in range(-2, 404, 3)], ln, 0.6)
     for x in range(0, 400, 4):
         if random.random() < 0.7: c.line([(x, f(x) + 3), (x + 2, f(x) + random.uniform(6, 18))], ln, 0.45)
     for k in range(5): c.line([(0, base + 14 + k * 2.4), (400, base + 14 + k * 2.4)], WH, 1.0)
@@ -21,9 +21,10 @@ sr = lambda x: 220 + 300 * (max(0, 400 - x) / 144) ** 1.18
 c.poly([(-2, 214)] + [(x, sl(x)) for x in range(0, 152, 3)] + [(190, 602), (-2, 602)], DG)
 c.poly([(402, 214)] + [(x, sr(x)) for x in range(400, 254, -3)] + [(230, 602), (402, 602)], DG)
 # river: green water, pale mist at its head, ripples
-c.poly([(150, 520), (256, 520), (300, 602), (110, 602)], G)
+c.poly([(188, 452), (204, 452), (222, 480), (256, 520), (300, 602), (110, 602), (150, 520), (184, 480)], G)
+for k in range(9): c.line([(150, 470 + k * 5), (256, 470 + k * 5)], WH, 0.9 if k % 2 else 1.6)
 for _ in range(120):
-    y = random.uniform(522, 600); x = random.uniform(150 - (y - 520) * 0.5, 256 + (y - 520) * 0.55); L = random.uniform(5, 22)
+    y = random.uniform(500, 600); x = random.uniform(150 - (y - 520) * 0.5, 256 + (y - 520) * 0.55); L = random.uniform(5, 22)
     c.line([(x, y), (x + L, y)], random.choice([WH, LG, DG, B, ICE]), 0.6)
 # the ironwork — far-side members dark, near-side red
 XL, XR, SPR = 84, 316, 404                                      # arch springings
