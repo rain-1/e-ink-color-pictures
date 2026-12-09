@@ -23,15 +23,15 @@ for k in range(7):
 for k in range(12): a = k * math.pi / 6; c.line([(FX + 4 * math.cos(a), FY + 4 * math.sin(a)), (FX + 8 * math.cos(a), FY + 8 * math.sin(a))], Y, 0.6)
 c.circ(FX, FY, 4, Y)
 # the planets on the ecliptic (an invented evening): thin moon, Saturn, Jupiter and his four, Mars
-ecl = lambda t: (10 + 380 * t, 372 - 250 * t + 110 * t * t)
+ecl = lambda t: (130 + 250 * t, 296 - 130 * t + 62 * t * t)
 for i in range(60):
-    x, y = ecl(i / 59); c.circ(x, y, 0.5, DIM)
-mx, my = ecl(0.9); c.circ(mx, my, 20, WH); c.circ(mx - 8, my - 4, 19, K); c.circ(mx - 2, my - 1, 19, None, B, 0.5)
-sx, sy = ecl(0.62); c.ell(sx, sy, 11, 3.2, -0.4, None, Y, 1.0); c.circ(sx, sy, 4.2, Y)
-jx, jy = ecl(0.36); c.circ(jx, jy, 8, B); c.circ(jx, jy, 5, WH)
+    x, y = ecl(i / 59 * 1.06 - 0.03); c.circ(x, y, 0.5, DIM)
+mx, my = ecl(0.92); c.circ(mx, my, 20, WH); c.circ(mx - 8, my - 4, 19, K); c.circ(mx - 2, my - 1, 19, None, B, 0.5)
+sx, sy = ecl(0.68); c.ell(sx, sy, 11, 3.2, -0.4, None, Y, 1.0); c.circ(sx, sy, 4.2, Y)
+jx, jy = ecl(0.42); c.circ(jx, jy, 8, B); c.circ(jx, jy, 5, WH)
 for d in (-19, -12, 11, 16): c.circ(jx + d, jy - d * 0.42, 1.0, WH)
 for L, a in ((15, 0), (15, 1.571)): c.line([(jx - L * math.cos(a), jy - L * math.sin(a)), (jx + L * math.cos(a), jy + L * math.sin(a))], ICE, 0.4)
-ax, ay = ecl(0.13); c.circ(ax, ay, 7, mix(R, K, 0.5)); c.circ(ax, ay, 4.2, R); c.circ(ax - 1, ay - 1, 1.2, mix(R, Y, 0.5))
+ax, ay = ecl(0.16); c.circ(ax, ay, 7, mix(R, K, 0.5)); c.circ(ax, ay, 4.2, R); c.circ(ax - 1, ay - 1, 1.2, mix(R, Y, 0.5))
 for lab, (x, y) in (("♂", (ax + 12, ay - 8)), ("♃", (jx + 14, jy + 11)), ("♄", (sx + 15, sy + 9))): c.text(x + 3, y, lab, 11.5, WH, SAN)
 # ---- far skyline: spires against the last blue
 sky = [(0, 600), (0, 452)]
@@ -88,14 +88,14 @@ px, py = TX + 22, 296
 c.poly([(px - 5, py + 13), (px - 4, py - 6), (px + 4, py - 6), (px + 6, py + 13)], mix(R, K, 0.45), ICE, 0.5); c.circ(px, py - 10, 3.4, BUFF, K, 0.5)
 c.poly([(px - 4.5, py - 11), (px, py - 17), (px + 4.5, py - 11)], K, ICE, 0.5)
 c.line([(px + 3, py - 3), (px + 11, py - 9)], BUFF, 1.4)
-qa = math.atan2(ecl(0.13)[1] - (py - 9), ecl(0.13)[0] - (px + 11))
+qa = math.atan2(ecl(0.16)[1] - (py - 9), ecl(0.16)[0] - (px + 11))
 qx, qy = px + 11, py - 9
 c.line([(qx, qy), (qx + 22 * math.cos(qa), qy + 22 * math.sin(qa))], Y, 1.3); c.line([(qx, qy), (qx + 22 * math.cos(qa + 1.2), qy + 22 * math.sin(qa + 1.2))], Y, 1.0)
 c.line([(qx + 22 * math.cos(qa + t), qy + 22 * math.sin(qa + t)) for t in [i * 0.1 for i in range(13)]], Y, 1.0)
 c.line([(qx, qy), (qx, qy + 16)], ICE, 0.4); c.circ(qx, qy + 16, 1.1, ICE)
-for i in range(1, 9): c.circ(qx + (22 + i * 9) * math.cos(qa), qy + (22 + i * 9) * math.sin(qa), 0.45, Y)                  # line of sight to Mars
+for i in range(1, 4): c.circ(qx + (22 + i * 9) * math.cos(qa), qy + (22 + i * 9) * math.sin(qa), 0.45, Y)                  # line of sight to Mars
 c.circ(TX - 22, 290, 6, mix(Y, R, 0.3)); c.circ(TX - 22, 290, 3.4, Y, K, 0.5); c.line([(TX - 22, 296), (TX - 22, 284)], K, 0.5)
 # snow in the air, one gold crystal among it
 for _ in range(120): c.circ(random.uniform(0, 400), random.uniform(0, 600), random.choice([0.7, 1.0, 1.3]), WH)
-crystal(c, 150, 236, 15, 9, Y, mix(Y, WH, 0.5), None); crystal(c, 176, 318, 8, 2, ICE); crystal(c, 30, 150, 9, 6, ICE); crystal(c, 372, 330, 10, 14, WH)
+crystal(c, 150, 236, 15, 9, Y, mix(Y, WH, 0.5), None); crystal(c, 196, 372, 8, 2, ICE); crystal(c, 30, 150, 9, 6, ICE); crystal(c, 372, 330, 10, 14, WH)
 c.save()

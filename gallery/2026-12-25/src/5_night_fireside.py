@@ -96,22 +96,22 @@ for k in range(13):
     y = 458 + k * 5.2 + k * k * 0.42; 
     c.line([(0, y), (192, y)], DRK if k % 2 else mix(R, K, 0.85), 0.5)
 rug = lambda r: [(150 + 150 * r * math.cos(t), 556 + 34 * r * math.sin(t)) for t in [i * 6.283 / 60 for i in range(60)]]
-c.poly(rug(1), DRK, EMB, 1); c.poly(rug(0.86), None, R, 0.8); c.poly(rug(0.7), None, GLO, 0.8)
-for a in range(40): c.star(150 + 117 * math.cos(a * .157), 556 + 26.5 * math.sin(a * .157), 3, None, OR if math.cos(a * .157) > 0.2 else EMB, 0.5, n=4, inner=0.4)
+c.poly(rug(1), EMB, OR, 1); c.poly(rug(0.62), mix(R, K, 0.25)); c.poly(rug(0.86), None, Y, 0.8); c.poly(rug(0.7), None, K, 0.8)
+for a in range(40): c.star(150 + 117 * math.cos(a * .157), 556 + 26.5 * math.sin(a * .157), 3, None, Y if math.cos(a * .157) > 0.2 else K, 0.6, n=4, inner=0.4)
 for a in range(60): c.line([(150 + 150 * math.cos(a * .1047), 556 + 34 * math.sin(a * .1047)), (150 + 157 * math.cos(a * .1047), 556 + 36.5 * math.sin(a * .1047))], BUF if math.cos(a * .1047) > 0.5 else EMB, 0.6)
 # the cat, asleep in the warm, rim-lit
 cat = [(196 + 34 * math.cos(t), 546 + 15 * math.sin(t)) for t in [i * 6.283 / 40 for i in range(40)]]
-c.poly(cat, K); c.line([(196 + 34 * math.cos(t), 546 + 15 * math.sin(t)) for t in [-1.9 + i * 0.1 for i in range(26)]], OR, 1.4)
-c.circ(170, 548, 11, K); c.line([(170 + 11 * math.cos(t), 548 + 11 * math.sin(t)) for t in [-2.2 + i * 0.15 for i in range(12)]], OR, 1.1)
+c.poly(cat, K, OR, 0.8); c.line([(196 + 34 * math.cos(t), 546 + 15 * math.sin(t)) for t in [-1.9 + i * 0.1 for i in range(26)]], OR, 1.4)
+c.circ(170, 548, 11, K, OR, 0.8); c.line([(170 + 11 * math.cos(t), 548 + 11 * math.sin(t)) for t in [-2.2 + i * 0.15 for i in range(12)]], OR, 1.1)
 c.poly([(162, 541), (164, 530), (171, 538)], K, OR, 0.6); c.poly([(172, 538), (179, 531), (180, 542)], K, OR, 0.6)
 c.line(bez((228, 552), (222, 566), (176, 562), 10), K, 5); c.line(bez((228, 552), (222, 567), (176, 564), 10), OR, 0.8); c.line([(164, 550), (169, 551)], GLO, 0.6)
 # the armchair with its back to us, a blanket, two slippered feet; cocoa on the floor
 ax, ay = 62, 560
-c.poly([(ax - 52, ay + 40), (ax - 56, ay - 70), (ax - 40, ay - 112), (ax + 22, ay - 116), (ax + 44, ay - 78), (ax + 50, ay + 40)], K)
+c.poly([(ax - 52, ay + 40), (ax - 56, ay - 70), (ax - 40, ay - 112), (ax + 22, ay - 116), (ax + 44, ay - 78), (ax + 50, ay + 40)], mix(R, K, 0.8), EMB, 1)
 c.line(bez((ax + 22, ay - 116), (ax + 46, ay - 104), (ax + 44, ay - 78), 8) + [(ax + 50, ay + 40)], OR, 1.6)
 c.line(bez((ax - 40, ay - 112), (ax - 10, ay - 122), (ax + 22, ay - 116), 8), EMB, 1)
 c.poly([(ax + 30, ay - 30), (ax + 74, ay - 36), (ax + 78, ay - 20), (ax + 50, ay + 4)], K); c.line([(ax + 30, ay - 30), (ax + 74, ay - 36), (ax + 78, ay - 20)], OR, 1.4)         # arm
-for k in range(5): c.line([(ax - 38 + k * 14, ay - 100), (ax - 40 + k * 15, ay + 30)], DRK, 0.6); c.circ(ax - 32 + k * 14, ay - 60 + (k % 2) * 24, 1.3, EMB)
+for k in range(5): c.line([(ax - 38 + k * 14, ay - 100), (ax - 40 + k * 15, ay + 30)], K, 0.7); c.circ(ax - 32 + k * 14, ay - 60 + (k % 2) * 24, 1.6, OR)
 c.poly([(ax + 46, ay - 14), (ax + 96, ay - 4), (ax + 100, ay + 8), (ax + 50, ay + 6)], DRK, EMB, 0.6)                                                                         # blanketed legs
 for k in range(6): c.line([(ax + 50 + k * 8, ay - 12 + k * 1.6), (ax + 52 + k * 8, ay + 6)], R if k % 2 else GLO, 1)
 c.ell(ax + 106, ay + 2, 9, 5, 0.2, R, OR, 0.7); c.ell(ax + 104, ay + 12, 9, 5, 0.1, EMB, OR, 0.6)

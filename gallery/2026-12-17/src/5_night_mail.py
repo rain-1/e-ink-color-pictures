@@ -13,31 +13,31 @@ c.glow(336, 58, 34, B, 0.5); c.circ(336, 58, 19, WH); c.rect(315, 38, 336, 78, K
 c.glow(325, 58, 20, K, 0.9)
 for cx, cy, r in ((343, 50, 3), (347, 63, 2.2), (341, 70, 1.6), (350, 56, 1.3)): c.circ(cx, cy, r, ICE)
 # ---- the ground, seen through the gap: field pattern, river, roads, a town
-GX, GY = 205, 452
+GX, GY = 200, 446
 def g(u, v): return (GX + u + v * 0.35, GY + v * 0.5)                    # squashed, slightly sheared map
 for k in range(-14, 15):                                                 # hedges
-    c.line([g(k * 26 + 9 * math.sin(k), -230), g(k * 26 + 14 * math.sin(k * 2.1), 0), g(k * 26 - 8 * math.sin(k), 300)], DEEP, 0.6)
-    c.line([g(-330, k * 24 + 6 * math.sin(k * 1.7)), g(0, k * 24), g(330, k * 24 + 10 * math.sin(k))], DEEP, 0.6)
+    c.line([g(k * 26 + 9 * math.sin(k), -230), g(k * 26 + 14 * math.sin(k * 2.1), 0), g(k * 26 - 8 * math.sin(k), 300)], DIM, 0.6)
+    c.line([g(-330, k * 24 + 6 * math.sin(k * 1.7)), g(0, k * 24), g(330, k * 24 + 10 * math.sin(k))], DIM, 0.6)
 river = [g(-150 + 60 * math.sin(t * 5.2) + 250 * t, -200 + 480 * t) for t in [i / 60 for i in range(61)]]
-c.taper(river, 3, 9, DIM); c.taper([(x + 1, y) for x, y in river], 1, 4, B)
+c.taper(river, 4, 12, B); c.taper([(x + 1, y) for x, y in river], 1.5, 5, ICE)
 for i in range(8, 60, 3): x, y = river[i]; c.line([(x - 2 - i * 0.05, y), (x + 3 + i * 0.05, y)], WH if i % 2 else ICE, 0.7)
 def lights(p, q, n, col=Y, r=0.7):
     for i in range(n + 1): t = i / n; c.circ(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, r, col)
 ca, sa = math.cos(0.42), math.sin(0.42)
-tw = lambda i, j: g((i * ca - j * sa) * 7.5, (i * sa + j * ca) * 7.5)
+tw = lambda i, j: g((i * ca - j * sa) * 9.5, (i * sa + j * ca) * 9.5)
 for i in range(-13, 14):
     for j in range(-13, 14):
         d = math.hypot(i, j)
         if random.random() < math.exp(-(d / 7.5) ** 2) * 0.95:
             x, y = tw(i + random.uniform(-0.2, 0.2), j + random.uniform(-0.2, 0.2))
-            c.circ(x, y, random.choice([0.6, 0.8, 1.1]), random.choice([Y, Y, Y, OR, WH, LIT]))
+            c.circ(x, y, random.choice([0.8, 1.0, 1.4]), random.choice([Y, Y, Y, Y, WH]))
 for a, L in ((0, 46), (1, 46), (2, 46), (3, 46), (0.5, 30), (2.5, 34)):  # roads out of town, lamps thinning
     di, dj = math.cos(a * math.pi / 2), math.sin(a * math.pi / 2)
     for k in range(0, L):
-        if k < 8 or k % (2 + k // 12) == 0: c.circ(*tw(di * k, dj * k), 0.9 if k < 14 else 0.7, Y if k % 5 else WH)
+        if k < 8 or k % (2 + k // 12) == 0: c.circ(*tw(di * k, dj * k), 1.1 if k < 14 else 0.9, Y if k % 5 else WH)
 c.glow(*tw(0, 0), 16, Y, 0.35, ry=9)
 for vx, vy, n in ((-120, 70, 16), (118, -96, 12), (150, 120, 14), (-60, -150, 9)):   # villages
-    for _ in range(n): c.circ(*g(vx + random.gauss(0, 9), vy + random.gauss(0, 9)), 0.7, random.choice([Y, OR, Y]))
+    for _ in range(n): c.circ(*g(vx + random.gauss(0, 9), vy + random.gauss(0, 9)), 1.0, random.choice([Y, WH, Y]))
 rail = [g(-260 + 520 * t, 96 - 150 * t + 30 * math.sin(t * 4)) for t in [i / 80 for i in range(81)]]
 c.line(rail, DIM, 0.6)
 for i in range(30, 40): c.rect(rail[i][0] - 1.6, rail[i][1] - 1.1, rail[i][0] + 1.6, rail[i][1] + 1.1, Y if i < 39 else R)   # the night train
@@ -55,7 +55,7 @@ def puff(x, y, r, rim=1.0):
     for q, a0, a1 in ((0.72, -2.2, -0.1), (0.48, -1.9, -0.4)): c.arc(x, y, r * q, a0, a1, B if q > 0.5 else DIM, max(0.5, r * 0.04), n=10)
 def hole(x, y):
     a = math.atan2(y - GY, x - GX)
-    return ((x - GX) / (118 + 16 * math.sin(a * 3))) ** 2 + ((y - GY) / (88 + 12 * math.cos(a * 5 + 1))) ** 2
+    return ((x - GX) / (150 + 18 * math.sin(a * 3))) ** 2 + ((y - GY) / (108 + 14 * math.cos(a * 5 + 1))) ** 2
 c.rect(0, 232, 400, 238, K); c.line([(0, 233), (400, 233)], DIM, 0.8)
 y = 236.0
 while y < 640:
@@ -67,7 +67,7 @@ while y < 640:
         x += r * random.uniform(1.0, 1.5)
     y += r * 0.5
 # ---- the mail plane
-PX, PY, SC = 196, 138, 1.4
+PX, PY, SC = 186, 126, 1.75
 P = lambda u, v: (PX + u * SC, PY + v * SC)
 c.poly([P(30, 12), P(150, 78), P(132, 96)], mix(K, Y, 0.2))               # landing light feeling for the cloud
 for u, v in ((-70, -1), (-76, 3)): c.ell(*P(u, v), 13 * SC, 1.6 * SC, 0, B, ICE, 0.5)        # tailplane
@@ -79,7 +79,7 @@ c.poly([P(65, 1), P(60, 8), P(22, 11), P(-40, 6), P(-80, 1), P(-40, 2), P(20, 4)
 for u in range(-66, 20, 9): c.line([P(u, -7.4 + 0.04 * (u + 40) * (u < -40)), P(u, 5)], B, 0.4)
 c.rect(*P(36, -9), *P(60, 8), mix(K, WH, 0.35), None)
 for u in (40, 45, 50, 55): c.line([P(u, -7), P(u, 6)], K, 0.6); c.line([P(u, 9), P(u - 7, 13)], OR, 1.3); c.line([P(u - 7, 13), P(u - 12, 15)], Y, 0.7)
-c.text(*P(-28, -1), "MAIL 17", 9.5, K, font="DejaVuSans-Bold.ttf")
+c.text(*P(-28, -1), "MAIL 17", 11.5, K, font="DejaVuSans-Bold.ttf")
 def slab(u0, u1, v, col):
     ts = [i / 12 for i in range(13)]
     c.poly([P(u0 + (u1 - u0) * t, v - 3.4 * math.sin(math.pi * t ** 0.6)) for t in ts] + [P(u0 + (u1 - u0) * t, v + 1.2 * math.sin(math.pi * t ** 0.6)) for t in reversed(ts)], col, K, 0.5)
@@ -98,6 +98,6 @@ c.circ(*P(-3, -13), 4.6 * SC * 0.8, BR, K, 0.5); c.circ(*P(-0.5, -13.5), 1.5, WH
 sc_ = [P(-6, -10)] + [P(-6 - i * 3, -11 - 2.2 * math.sin(i * 0.9) - i * 0.5) for i in range(1, 9)]
 c.taper(sc_, 2.6, 0.8, R)
 # the day's dart: one letter has made other arrangements
-dart(c, 62, 196, 13, 0.25, WH, ICE, K)
-for i in range(7): c.circ(52 - i * 6, 192 - i * 2.2 + 0.2 * i * i, 0.5, ICE)
+dart(c, 60, 208, 15, 0.25, WH, ICE, K)
+for i in range(7): c.circ(48 - i * 6, 203 - i * 2.2 + 0.2 * i * i, 0.6, ICE)
 c.save()

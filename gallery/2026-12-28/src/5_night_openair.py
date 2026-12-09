@@ -25,10 +25,10 @@ for hx, w, h, lit in ((2, 30, 20, (1, 0)), (38, 24, 26, (0, 1, 0)), (312, 28, 22
 c.rect(70, 262, 84, 316, K, DIM, 0.6); c.poly([(68, 262), (77, 226), (86, 262)], K, DIM, 0.6); c.circ(77, 276, 3.2, mix(Y, WH, .4)); c.line([(77, 226), (77, 218)], DIM, 0.6); c.line([(74, 221), (80, 221)], DIM, 0.6)
 # ground: grass catching the screen's light
 c.rect(0, 316, 400, 600, K)
-for _ in range(2600):
+for _ in range(4200):
     x, y = random.uniform(0, 400), random.uniform(318, 600)
     d = math.hypot((x - 196) / 1.5, (y - 316) * 1.1); f = max(0, 1 - d / 250)
-    if random.random() > f * 1.3 + .04: continue
+    if random.random() > f * 1.7 + .12: continue
     h = 2 + (y - 316) * .03
     c.line([(x, y), (x + random.uniform(-1.5, 1.5), y - h)], ICE if random.random() < f * .5 else B if random.random() < .6 else DIM, 0.4 + (y - 316) * .0015)
 # the big lime tree, and the lantern string
@@ -102,7 +102,7 @@ c.moth(276, 426, 10, -0.35, WH, K, R)
 def sitter(x, y, s, kind=0, col=K):
     rim = WH if y < 470 else ICE
     body = smooth([(x - 15 * s, y), (x - 13 * s, y - 16 * s), (x - 7 * s, y - 27 * s), (x + 7 * s, y - 27 * s), (x + 13 * s, y - 16 * s), (x + 15 * s, y)], 5)
-    c.poly(body, col); c.line(body[6:-6], rim, 0.45 + .2 * s); c.line(body[:7], DIM, 0.5); c.line(body[-7:], DIM, 0.5)
+    c.poly(body, col); c.line(body[6:-6], rim, 0.7 + .3 * s); c.line(body[:7], DIM, 0.5); c.line(body[-7:], DIM, 0.5)
     c.circ(x, y - 33 * s, 6.5 * s, col)
     arc = [(x + 6.5 * s * math.cos(a), y - 33 * s + 6.5 * s * math.sin(a)) for a in [3.4 + i * .26 for i in range(11)]]
     if kind == 1:                                                                                    # flat cap

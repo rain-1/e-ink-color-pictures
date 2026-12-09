@@ -5,9 +5,9 @@ random.seed(295)
 ICE = mix(B, WH, 0.6); DIM = mix(B, K, 0.4); DEEP = mix(B, K, 0.7); OR = mix(Y, R, 0.5); PINK = mix(R, WH, 0.5); TEAL = mix(G, B, 0.5); PUR = mix(R, B, 0.5)
 c = C(K)
 # marine snow, drifting down and a little sideways
-for _ in range(900):
+for _ in range(1700):
     x, y = random.uniform(0, 400), random.uniform(0, 600); r = random.choice([.3, .3, .4, .5, .8])
-    col = random.choice([WH, ICE, ICE, DIM, DIM, B])
+    col = random.choice([WH, WH, ICE, ICE, DIM, B])
     if r > .6: c.line([(x, y), (x - 1.5, y - 5)], DIM, 0.35)
     c.circ(x, y, r, col)
 # a siphonophore, a long chain of lamps crossing the dark
@@ -20,12 +20,11 @@ for i, p in enumerate(sip[::2]):
 qx, qy, qa = 306, 250, -2.2
 Q = lambda u, v: (qx + u * math.cos(qa) - v * math.sin(qa), qy + u * math.sin(qa) + v * math.cos(qa))
 sq = smooth([Q(0, -9), Q(40, -11), Q(70, -5), Q(86, 0), Q(70, 5), Q(40, 11), Q(0, 9)], 5)
-c.poly(sq, K, DIM, 0.7); c.poly([Q(58, -6), Q(74, -22), Q(88, 0), Q(74, 22), Q(58, 6)], K, DIM, 0.7); c.poly(sq, K)
-c.line(sq, DIM, 0.7)
+c.poly([Q(58, -6), Q(74, -22), Q(88, 0), Q(74, 22), Q(58, 6)], DEEP, B, 0.8); c.poly(sq, DEEP, B, 0.9)
 for k in range(8):
     v = -7 + k * 2
     arm = smooth([Q(0, v), Q(-26, v * 1.8 + 3 * math.sin(k)), Q(-52 - (k in (2, 5)) * 50, v * 2.6 + 6 * math.sin(k * 2))], 5)
-    c.line(arm, DIM, 0.8)
+    c.line(arm, B, 0.9)
     for p in arm[::3]: c.circ(p[0], p[1], .6, B)
 c.circ(*Q(6, -6), 3.6, WH, DIM, 0.5); c.circ(*Q(6, -6), 1.8, K)
 for k in range(9): c.circ(*Q(14 + k * 7, 6 - (k % 2) * 3), 1, mix(B, WH, .8))
@@ -44,9 +43,9 @@ def jelly(x, y, r, col, rim, tent, n=18, lean=0.0):
         x0 = x + (k - 1.5) * r * .22; L = r * 1.9
         pts = [(x0 + lean * L * s * s + r * .12 * math.sin(s * 9 + k * 2), y + L * s) for s in [j / 30 for j in range(31)]]
         c.taper(pts, r * .2, r * .05, col)
-        for j, p in enumerate(pts[::2]): c.circ(p[0] + r * .09 * math.sin(j * 1.9), p[1], r * .06 + .3, WH if j % 2 else rim)
-    c.poly(dome + skirt, DEEP)
-    c.poly([(x + (p[0] - x) * .8, y - r * .06 + (p[1] - y) * .8) for p in dome], DIM)
+        for j, p in enumerate(pts[::2]): c.circ(p[0] + r * .09 * math.sin(j * 1.9), p[1], r * .032 + .5, WH if j % 2 else rim)
+    c.poly(dome + skirt, B)
+    c.poly([(x + (p[0] - x) * .8, y - r * .06 + (p[1] - y) * .8) for p in dome], mix(B, WH, .22))
     for k in range(1, n):                                                              # radial canals
         a = math.pi * k / n
         c.line([(x + r * .16 * math.cos(a), y - r * .8), (x + r * .7 * math.cos(a), y - r * .62 * math.sin(a) ** .8), (x + r * .97 * math.cos(a), y - r * .1 * math.sin(a))], col, 0.5)
@@ -69,7 +68,7 @@ for k in range(5):
 # lanternfish, a loose shoal, each with its row of photophores
 for k in range(13):
     x, y = 160 + (k * 61) % 220, 300 + (k * 37) % 70 + 20 * math.sin(k); L = 26 + (k % 3) * 5
-    c.fish(x, y, L, math.pi + .1 * math.sin(k), K, DEEP, DIM, 0.22, eye=False, tail=0.22)
+    c.fish(x, y, L, math.pi + .1 * math.sin(k), DIM, B, ICE, 0.22, eye=False, tail=0.22)
     for j in range(7): c.circ(x + L * (.3 - j * .1), y + L * .13, .9, ICE if j % 2 else WH)
     c.circ(x - L * .33, y - L * .05, L * .07, mix(Y, WH, .5), DIM, 0.4); c.circ(x - L * .33, y - L * .05, L * .03, K)
 # ---- the angler
@@ -78,7 +77,7 @@ body = smooth([(ax + 74, ay - 20), (ax + 40, ay - 46), (ax - 10, ay - 50), (ax -
 c.poly([(ax - 78, ay + 4), (ax - 112, ay - 24), (ax - 104, ay + 4), (ax - 114, ay + 30)], DEEP, DIM, 0.7)
 for k in range(6): c.line([(ax - 82, ay + 4), (ax - 110, ay - 20 + k * 9.5)], DIM, 0.4)
 c.poly([(ax - 30, ay - 44), (ax - 50, ay - 66), (ax - 62, ay - 26)], DEEP, DIM, 0.6); c.poly([(ax - 24, ay + 44), (ax - 46, ay + 62), (ax - 58, ay + 28)], DEEP, DIM, 0.6)
-c.poly(body, K, ICE, 0.8)
+c.poly(body, DEEP, ICE, 0.9)
 for _ in range(110):
     px, py = ax + random.uniform(-70, 40), ay + random.uniform(-40, 40)
     if math.hypot((px - ax + 10) / 70, (py - ay) / 44) < .9 and not (px > ax + 30 and abs(py - ay) < 22): c.circ(px, py, random.choice([.6, .8, 1.1]), random.choice([DIM, B, DEEP]))
@@ -99,7 +98,7 @@ for k in range(3): c.line(smooth([(LX, LY + 5), (LX + (k - 1) * 5, LY + 14), (LX
 for k in range(5): c.fish(LX + 26 + (k * 13) % 30, LY - 16 + k * 9, 9, math.pi + .2 * (k - 2), WH, ICE, None, 0.24, eye=False)      # the moths of this place
 # ---- the floor: ooze, tube worms round a vent, a sea pen, one small star
 floor = smooth([(0, 566), (70, 558), (150, 572), (240, 560), (320, 572), (400, 560)], 6)
-c.poly(floor + [(400, 600), (0, 600)], DEEP); c.line(floor, DIM, 0.8)
+c.poly(floor + [(400, 600), (0, 600)], DIM); c.line(floor, DIM, 0.8)
 for _ in range(160): c.circ(random.uniform(0, 400), random.uniform(566, 600), random.choice([.5, .8, 1.2]), random.choice([DIM, B, K]))
 for k in range(11):
     x = 318 + k * 7 + random.uniform(-2, 2); h = random.uniform(22, 54); ln = random.uniform(-.15, .15)
