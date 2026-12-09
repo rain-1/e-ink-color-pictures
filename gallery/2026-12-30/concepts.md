@@ -34,7 +34,7 @@ sky, and far below the valley is filling with a grid of street lights; someone w
 the path with a lantern. Evening, the hour the observatory wakes up.
 
 ## 5. Deep Field
-A black sky crowded with some nineteen hundred galaxies: a dozen large spirals, bars,
+A black sky crowded with well over a thousand galaxies: a dozen large spirals, bars,
 ellipticals and edge-on discs resolved star by star, a couple of hundred small ones
 still with a shape, a rich cluster wrapped in lensed arcs, and the rest specks that redden as they fade.
 Only the six spiked stars belong to our own galaxy. Night, and the point of the whole
