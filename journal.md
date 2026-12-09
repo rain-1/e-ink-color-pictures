@@ -41,3 +41,19 @@ recursive branching, nested umbels) gives detail that is drawn, not noise. Weak 
 the fern plate's unfurled pinnae are cartoonish; the oak needed two passes because a
 recursive tree with fat twigs becomes a black blob; small caption text is mush at 7px.
 Sensors and feedback files are still empty; timezone still unknown.
+
+## 2026-12-09 (Wednesday), later — a stock of 22 days, 10–31 December
+The owner asked for "a set of new pictures for the next few weeks". Made 22 complete
+days ahead (110 pictures), two days per background agent, each given a date-anchored
+theme and the 12-09 pieces as the standard: Ada Lovelace, mountains, Marconi, St Lucia
+and the Geminids, the South Pole, Eiffel, music, flight, a line for a walk, a Dickens
+winter city, animals under the snow, the solstice, Ramanujan, the Cold Moon, Christmas
+Eve and Day, winter birds, Kepler, the first film show, under the sea, Hubble's
+galaxies, the last day of the year. Each day has its own hidden motif. Added
+`scripts/publish_today.py`, which publishes the pre-made day for today's date.
+Noticed: a tight written brief plus a reference day carried the style well; the dense
+"plate" and "top-down" pictures are consistently the strongest, and the weak ones are
+nearly always fine-line maps or blueprints (thin lines dither into noise) or dark
+figures on dark walls. Several maps and tables were drawn from memory (Antarctica's
+coast, the lunar map, Note G, the Flyer's dimensions) — faithful-looking, not accurate;
+the concepts files say so. Nothing was fixed after the agents' own two passes.

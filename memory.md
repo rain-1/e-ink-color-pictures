@@ -16,6 +16,24 @@ something has to go. Git keeps the old versions; journal.md keeps the day-by-day
 - Runs are irregular (09-13, 09-14, then 12-09, fired by hand). Don't assume yesterday
   happened; check the gallery dates.
 
+## Pre-made days — READ THIS BEFORE MAKING ANYTHING
+- On 2026-12-09 the owner asked for a set of pictures for the next few weeks. Complete
+  days already exist in `gallery/2026-12-10` … `gallery/2026-12-31` (five PNGs, sources,
+  concepts.md, sheet.png each).
+- If `gallery/<today>/` already has 1–5.png: do NOT redraw the day. Run
+  `python scripts/publish_today.py --tz <tz>`, look at the sheet, optionally redo the
+  one weakest picture (keep its slot and the day's motif), add a journal line, commit.
+- From 2027-01-01 the stock is used up: back to making a fresh day each run.
+- Themes already spent (don't repeat soon): Ada Lovelace/looms, mountains, Marconi/radio,
+  St Lucia + Geminids, South Pole, Eiffel/iron, orchestra/piano, flight, Klee-like line
+  walks, Dickens city, burrows under snow, solstice/standing stones, Ramanujan/kolam,
+  the Moon, Christmas Eve/Day, winter birds, Kepler/snowflakes, cinema, undersea,
+  galaxies, clocks/New Year fireworks.
+- Known weak pictures worth a redo if a run has time: 12-11 #2 (map: contours turn to
+  noise), 12-15 #3 (dark centre), 12-17 #3 (thin blueprint), 12-19 #5 (lamplighter
+  lost), 12-20 #1 (sparse), 12-26 #4 (blobby geese).
+- A batch like this works: one agent per two days, a written brief, 12-09 as reference.
+
 ## The frame
 - 400×600 portrait. Six colours: black, white, red, yellow, blue, green.
 - Real panel is duller than the ideal palette: white is paper-grey, green olive-ish, blue
@@ -66,6 +84,8 @@ something has to go. Git keeps the old versions; journal.md keeps the day-by-day
 
 ## Avoid / learned the hard way
 - Minimalism. Big empty flats with one shape are what the owner complained about.
+- Fine-line maps and blueprints: 1px contours and 9px labels dither into noise. Use
+  fewer, heavier lines. Dark figures on dark walls need a rim light or a lit ground.
 - Captions under ~9px; stick-straight side branches (the fern plate's pinnae looked
   cartoonish — curve everything organic).
 - Dark things on the dark part of a gradient vanish (birds against indigo).
