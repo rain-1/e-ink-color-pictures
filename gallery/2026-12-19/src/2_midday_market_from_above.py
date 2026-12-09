@@ -7,11 +7,11 @@ BUFF = mix(Y, WH, 0.5); DG = mix(G, K, 0.4); PINK = mix(R, WH, 0.5); GREY = mix(
 c = C(WH)
 SDX, SDY = 0.55, -0.85                                              # winter noon: every shadow falls up and to the right
 # trodden snow: setts showing through where the crowd has walked, two cart ruts, footprints
-for _ in range(2600):
+for _ in range(5200):
     x, y = random.uniform(40, 360), random.uniform(0, 600)
     d = abs(x - 200 - 30 * math.sin(y * 0.012))
-    if random.random() < 0.85 - d / 150:
-        c.ell(x, y, 2.4, 1.5, 0, random.choice([GREY, ICE, ICE, SH]), None)
+    if random.random() < 1.0 - d / 170:
+        c.ell(x, y, 2.6, 1.7, 0, random.choice([GREY, GREY, ICE, SH, BUFF]), None)
 for off in (-9, 9):
     c.line([(200 + off + 30 * math.sin(y * 0.012), y) for y in range(-5, 606, 6)], SH, 1.6)
     c.line([(201.5 + off + 30 * math.sin(y * 0.012), y) for y in range(-5, 606, 6)], GREY, 0.6)
@@ -72,7 +72,7 @@ def stall(x, y, w, h, ang, col, kind):
     ca, sa = math.cos(ang), math.sin(ang)
     def P(u, v): return (x + u * ca - v * sa, y + u * sa + v * ca)
     c.poly([(px + 11 * SDX, py + 11 * SDY) for px, py in (P(0, 0), P(w, 0), P(w, h), P(0, h))], SH)
-    goods(x - 2, y + h - 3, w + 4, 15, kind)                                                      # the board, half under the awning
+    goods(x - 2, y + h - 3, w + 4, 22, kind)                                                      # the board, half under the awning
     n = int(w / 6.5)
     for k in range(n):
         u0, u1 = w * k / n, w * (k + 1) / n
@@ -81,14 +81,14 @@ def stall(x, y, w, h, ang, col, kind):
     c.line([P(0, h * 0.42), P(w, h * 0.42)], K, 0.5)                                              # ridge pole
     for k in range(n): c.poly([P(w * k / n, h), P(w * (k + 0.5) / n, h + 2.6), P(w * (k + 1) / n, h)], col if k % 2 == 0 else WH, K, 0.3)
     for u, v in ((0, 0), (w, 0), (0, h), (w, h)): c.circ(*P(u, v), 1.2, K)
-    for _ in range(9): c.circ(*P(random.uniform(3, w - 3), random.uniform(2, h * 0.38)), random.uniform(1.5, 3.2), WH)   # snow caught on the canvas
+    for k in range(n): c.line([P(w * (k + 0.5) / n, 2), P(w * (k + 0.5) / n, h * 0.4)], K, 0.3)
 KINDS = ["apples", "geese", "fish", "cabbages", "wreaths", "loaves", "puddings"]
 AWN = [R, R, G, R, B, R, Y, R, G, R]
 stalls = []
 for i, yy in enumerate(range(22, 590, 96)):
     for sgn in (0, 1):
-        w = random.uniform(62, 80); h = random.uniform(30, 36)
-        x = (56 + random.uniform(0, 8)) if sgn == 0 else (344 - w - random.uniform(0, 8)); y = yy + sgn * 40 + random.uniform(-4, 4)
+        w = random.uniform(84, 98); h = random.uniform(36, 42)
+        x = (46 + random.uniform(0, 8)) if sgn == 0 else (354 - w - random.uniform(0, 8)); y = yy + sgn * 44 - 14 + random.uniform(-4, 4)
         stall(x, y, w, h, random.uniform(-0.05, 0.05), AWN[(i * 2 + sgn) % 10], KINDS[(i * 2 + sgn * 3) % 7]); stalls.append((x, y, w, h))
 # fir trees for sale, a chestnut brazier, a horse and cart coming up the ruts
 for k in range(5):
@@ -109,23 +109,28 @@ for dx, dy in ((-6, 28), (6, 28), (-6, 41), (6, 41), (0, 53)): c.circ(hx + dx, h
 for s in (-1, 1): c.rect(hx + s * 14.5 - 1.5, hy + 22, hx + s * 14.5 + 1.5, hy + 40, K)
 # ---- the crowd, from above: shadow, shoulders, hat
 def figure(x, y, kind):
-    ang = random.uniform(0, 6.3); coat = random.choice([K, K, BROWN, SLATE, DG, DR, mix(R, B, 0.5), B])
-    shadow(x, y, 3.6, 1.5)
+    ang = random.uniform(0, 6.3); coat = random.choice([K, K, BROWN, SLATE, DG, DR, mix(R, B, 0.5), B]); F = 1.7
+    ca, sa = math.cos(ang), math.sin(ang)
+    shadow(x, y, 3.4 * F, 1.0)
     if kind == "woman":
-        c.circ(x, y, 5.6, coat, K, 0.4)                                                           # wide skirt
-        for k in range(8): c.line([(x, y), (x + 5.4 * math.cos(k * 0.785 + ang), y + 5.4 * math.sin(k * 0.785 + ang))], K, 0.3)
-        c.ell(x, y, 4.4, 2.6, ang, random.choice([R, PINK, BUFF, WH, G]), K, 0.3)                 # shawl
-        c.circ(x, y, 2.5, random.choice([BUFF, WH, Y, PINK]), K, 0.4); c.line([(x, y), (x - 3 * math.sin(ang), y + 3 * math.cos(ang))], R, 0.7)
-        if random.random() < 0.5: bxx, byy = x + 6 * math.cos(ang), y + 6 * math.sin(ang); c.circ(bxx, byy, 2.4, BUFF, K, 0.4); c.line([(bxx - 2, byy), (bxx + 2, byy)], BROWN, 0.5)
+        c.circ(x, y, 5.6 * F, coat, K, 0.5)                                                       # wide skirt
+        for k in range(10): c.line([(x, y), (x + 5.4 * F * math.cos(k * 0.628 + ang), y + 5.4 * F * math.sin(k * 0.628 + ang))], K if coat != K else GREY, 0.35)
+        c.ell(x, y, 4.4 * F, 2.6 * F, ang, random.choice([R, PINK, BUFF, WH, G]), K, 0.4)         # shawl
+        c.circ(x, y, 2.5 * F, random.choice([BUFF, WH, Y, PINK]), K, 0.5); c.line([(x, y), (x - 4 * F * sa, y + 4 * F * ca)], R, 1.1)
+        if random.random() < 0.6:
+            bxx, byy = x + 7 * F * ca, y + 7 * F * sa; c.circ(bxx, byy, 2.6 * F, BUFF, K, 0.5)
+            for q in (-1, 0, 1): c.line([(bxx - 3.5, byy + q * 2.2), (bxx + 3.5, byy + q * 2.2)], BROWN, 0.5)
+            c.circ(bxx - 1, byy - 1, 1.3, R); c.circ(bxx + 1.5, byy + 1, 1.3, G)
     elif kind == "man":
-        c.ell(x, y, 5.0, 2.8, ang, coat, K, 0.4); c.circ(x, y, 3.3, K); c.circ(x, y, 2.0, None, GREY, 0.45)   # brim and crown of a top hat
-        if random.random() < 0.3: c.line([(x + 5 * math.cos(ang), y + 5 * math.sin(ang)), (x + 5 * math.cos(ang) - 4 * math.sin(ang), y + 5 * math.sin(ang) + 4 * math.cos(ang))], R, 1.2)
+        c.ell(x, y, 5.2 * F, 2.9 * F, ang, coat, K if coat != K else GREY, 0.5)
+        c.circ(x, y, 3.4 * F, K, GREY, 0.4); c.circ(x, y, 2.1 * F, None, GREY, 0.6); c.circ(x - 0.8, y - 0.8, 0.8, WH)   # brim and crown of a top hat
+        if random.random() < 0.4: c.line([(x + 5 * F * ca, y + 5 * F * sa), (x + 5 * F * ca - 6 * F * sa, y + 5 * F * sa + 6 * F * ca)], R, 1.6)
     else:
-        c.ell(x, y, 3.2, 2.0, ang, coat, K, 0.4); c.circ(x, y, 2.0, random.choice([R, G, BROWN, B]), K, 0.3); c.line([(x, y), (x + 4 * math.cos(ang + 2), y + 4 * math.sin(ang + 2))], random.choice([R, Y, WH]), 0.9)
+        c.ell(x, y, 3.3 * F, 2.1 * F, ang, coat, K, 0.4); c.circ(x, y, 2.1 * F, random.choice([R, G, BROWN, B]), K, 0.4); c.line([(x, y), (x + 5 * F * math.cos(ang + 2), y + 5 * F * math.sin(ang + 2))], random.choice([R, Y, WH]), 1.2)
 n = 0
-while n < 105:
+while n < 80:
     x, y = random.uniform(50, 350), random.uniform(6, 594)
-    if any(sx - 6 < x < sx + sw + 6 and sy - 5 < y < sy + sh + 10 for sx, sy, sw, sh in stalls): continue
+    if any(sx - 10 < x < sx + sw + 10 and sy - 9 < y < sy + sh + 28 for sx, sy, sw, sh in stalls): continue
     if abs(x - hx) < 24 and hy - 50 < y < hy + 70: continue
     figure(x, y, random.choice(["woman", "man", "man", "child", "woman"])); n += 1
 # a dog, and the robin on the snow with its own small trail

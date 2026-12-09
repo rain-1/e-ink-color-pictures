@@ -11,7 +11,7 @@ for x, y in ((40, 30), (96, 88), (372, 250), (22, 208), (330, 18), (160, 22), (3
     c.line([(x - 4, y), (x + 4, y)], ICE, 0.4); c.line([(x, y - 4), (x, y + 4)], ICE, 0.4); c.circ(x, y, 1.3, WH)
 MX, MY = 318, 62
 for r, col in ((40, mix(B, K, 0.8)), (33, mix(B, K, 0.6)), (27, DIM)): c.circ(MX, MY, r, col)
-c.circ(MX, MY, 21, WH); c.ell(MX - 13, MY - 2, 11, 21.5, 0.12, DIM)
+c.circ(MX, MY, 21, WH); c.ell(MX - 19, MY - 1, 5, 17, 0.12, DIM)
 for u, v, r in ((4, -8, 5), (9, 5, 4), (-1, 9, 3), (12, -3, 2.5), (2, 1, 2)): c.circ(MX + u, MY + v, r, ICE)
 # far wood, a barn with one lamp burning, fence
 far = [(x, HZ - 14 - 7 * abs(math.sin(x * 0.045)) - 5 * abs(math.sin(x * 0.17 + 1))) for x in range(-5, 410, 3)]
@@ -83,7 +83,7 @@ for sg in (-1, 1):
     c.line([(OX + sg * 3, HY - 12), (OX + sg * 15, HY - 9)], BUFF, 1.2)
 c.poly([(OX - 3, HY + 3), (OX, HY - 6), (OX + 3, HY + 3), (OX, HY + 13)], mix(R, WH, 0.6), mix(R, K, 0.5), 0.5)
 # ---- the cut through the snow: crust, depth hoar, the runway at ground level, frozen soil
-c.poly([(-5, CUT), (405, CUT), (405, 605), (-5, 605)], B)
+c.poly([(-5, CUT), (405, CUT), (405, 605), (-5, 605)], mix(B, K, 0.3))
 c.line([(-5, CUT), (405, CUT)], WH, 1.6)
 for i in range(7):
     y = CUT + 6 + i * 6.5; c.line([(x, y + 1.5 * math.sin(x * 0.07 + i * 2)) for x in range(-5, 410, 6)], DIM if i % 2 else ICE, 0.5)
@@ -93,16 +93,16 @@ for _ in range(260):
 GY = 574
 c.poly([(x, GY + 3 * math.sin(x * 0.05)) for x in range(-5, 410, 5)] + [(405, 605), (-5, 605)], K)
 run = smooth([(-10, 566), (50, 562), (104, 566), (150, 556), (214, 564), (262, 560), (330, 566), (410, 560)], 8)
-c.line(run, WH, 18.5); c.line(run, K, 16.5)
+c.line(run, WH, 25); c.line(run, K, 23)
 for q in smooth([(104, 566), (112, 540), (106, CUT + 2)], 6): c.circ(q[0], q[1], 4.6, K)                # air shaft to the surface
 for x in range(0, 400, 5):
     h = rnd.uniform(4, 13); c.line([(x, GY + 2), (x + rnd.uniform(-4, 4), GY + 2 - h)], rnd.choice([GOLD, mix(Y, K, 0.3), G, BUFF]), 0.8)
 for _ in range(60): x = rnd.uniform(0, 400); c.poly(blob(x, rnd.uniform(582, 600), rnd.uniform(1.5, 4), rnd.uniform(1, 2.5), rnd, 0.3, 8), rnd.choice([DEEP, mix(R, K, 0.7), DIM]))
 VX, VY = 238, 562
 for i in range(20): a = rnd.uniform(0, 3.14); c.line([(300 - 9 * math.cos(a), 567 - 5 * math.sin(a)), (300 + 9 * math.cos(a + 1), 567 - 5 * math.sin(a + 1))], rnd.choice([Y, GOLD, BUFF]), 0.7)   # nest
-vole(c, VX, VY, 1.25, -1, fur=mix(mix(R, Y, 0.5), K, 0.25), line=K)
+vole(c, VX, VY, 1.7, -1, fur=mix(mix(R, Y, 0.5), K, 0.25), line=K)
 vole(c, 304, 564, 0.9, 1, fur=mix(mix(R, Y, 0.5), K, 0.25), curled=True)
 for bx in (60, 72, 180): c.circ(bx, 569, 2, R, K, 0.4)                                                  # a few haws carried in
 for i in range(1, 7):                                                                                   # the small sounds it makes, going up
-    r = 12 + i * 13; c.line([(VX - 8 + r * math.cos(a), VY - 4 + r * math.sin(a)) for a in [-2.2 + k * 0.07 for k in range(19)]], WH if i < 4 else ICE, 0.6)
+    r = 12 + i * 13; c.line([(VX - 8 + r * math.cos(a), VY - 4 + r * math.sin(a)) for a in [-2.2 + k * 0.07 for k in range(19)]], WH, 0.9)
 c.save()

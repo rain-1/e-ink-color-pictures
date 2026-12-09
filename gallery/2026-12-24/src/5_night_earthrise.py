@@ -4,7 +4,7 @@ import numpy as np
 from common import *
 random.seed(1968)
 ICE = mix(B, WH, 0.7); DIM = mix(B, K, 0.45); BUF = mix(Y, WH, 0.4); OR = mix(Y, R, 0.45)
-g = lambda t: mix(mix(WH, K, t), mix(B, K, max(0.0, t - 0.25)), 0.45)      # moon greys, kept on the white-blue-black plane so they dither clean
+g = lambda t: WH if t < 0.3 else mix(B, WH, 0.78) if t < 0.5 else mix(B, WH, 0.55) if t < 0.7 else mix(B, K, 0.55)   # moon greys as blue-white steps: neutral grey dithers to confetti
 c = C(K)
 # stars: a dusty band, a scatter, and one that is not quite a star
 for _ in range(1700):
