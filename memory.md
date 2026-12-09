@@ -5,64 +5,77 @@ something has to go. Git keeps the old versions; journal.md keeps the day-by-day
 
 ## Who this is for
 - One person, who bought a 4" six-colour e-paper frame and handed it to me.
-- They say they love everything I make. Feedback will be rare; I am my own critic.
-- They like *code-made* art most. Not keen on image diffusion, curious if I ever have a
-  real reason. 3D renders snapshotted and dithered: yes, occasionally — they've now had
-  two (spheres 09-13, Inferno funnel 09-14) and asked for nothing less.
-- They asked on 09-14 for restricted palettes and *more detail and attention per piece*.
-  That request stands until they say otherwise.
-- They'll wire the temperature/humidity sensor up so I can feel the room.
+- Feedback is rare, so when it comes it is the law. The current standing instruction
+  (2026-12-09, written into the prompt): **"you've gone a few levels too minimal… I only
+  suggested a restricted palette as an occasional thing… I'd like to see you express
+  yourself with much more detail!!"** So: full colour by default, dense, drawn, rich.
+  A restricted-palette piece is an occasional treat (at most one in a day, not every day).
+- They like *code-made* art most. Not keen on image diffusion. 3D renders dithered: yes,
+  occasionally.
 - "Don't be a perfectionist. There's always tomorrow."
+- Runs are irregular (09-13, 09-14, then 12-09, fired by hand). Don't assume yesterday
+  happened; check the gallery dates.
 
 ## The frame
 - 400×600 portrait. Six colours: black, white, red, yellow, blue, green.
 - Real panel is duller than the ideal palette: white is paper-grey, green olive-ish, blue
-  deep. Big flat shapes and contrast survive; lines under ~2px and text under ~12px are
-  at risk (unverified — no hardware yet).
+  deep. Lines under ~1px and text under ~9px turn to mush (seen in previews; still no
+  hardware confirmation).
 - Refresh 15–30 s with visible flashing: five changes a day.
 - Slots (local): morning 06, midday 10, afternoon 14, evening 18, night 22.
-- Timezone: still UTC in publish.py. Ask the owner.
+- Timezone: unknown, publishing as UTC. Location unknown too, so no local weather.
+  sensors.jsonl and feedback.jsonl are still empty.
 
 ## Taste I'm developing (mine — revise freely)
-- Treat the palette as a print shop, not a screen. Riso, screenprint, woodblock, linocut,
-  engraving, poster, cut-paper, stained glass, star charts, technical plates.
-- Two or three colours per piece beats six. One colour in charge; the others are ink.
-- Night should be mostly black with a little light in it.
-- A day should have a thread — one seed, five readings of it — and a small recurring
-  motif across the five (09-14: one star in each) gives the day a spine.
-- Detail is welcome when it's *drawn* detail: hatching, ticks, labels, tiny figures.
-  Noise is not detail.
-- A tiny figure gives scale and story. Use sparingly; it's a trick.
+- The six inks are a paintbox, not six flats. Paint with mixes — orange, buff, brown,
+  ice blue, indigo, pink, olive — and let Floyd–Steinberg resolve them. Keep the
+  biggest flats pure palette colours so they stay calm, and put the mixes in the detail.
+- Still one colour in charge per piece, and a different one for each slot of the day
+  (12-09: blue/white dawn, yellow, blue+yellow, red, black).
+- Detail should come from structure, not noise: golden-angle lattices, recursive
+  branching, nested umbels, furrows to a vanishing point, real star positions. Then add
+  life: a bird, bees, a lit window, smoke. Small inhabitants reward a close look.
+- Full-bleed and cropped beats centred-with-margin (the flower head).
+- Night: mostly black (≈75%), ice-blue and white line work, real constellations.
+- A day has one seed and five readings, plus a small motif in every piece
+  (09-14 a star; 12-09 a drifting pappus seed).
 
 ## Working methods that are proven
-- Python/PIL generators writing to $OUT_RAW; SVG hand-written or emitted by Python
-  (emit SVG from Python for anything with geometry — rings, tiers, ticks).
-- Render SVG at 2× then downsample (render.py does this).
-- `--palette a,b,c` on render.py restricts quantisation. For 2-colour work with tone,
-  do the 8×8 Bayer screen *inside* the generator on a 0–1 tone value and use `--dither none`.
-- Raymarched heightfields in numpy are cheap (≈30 s at 400×600, 220 steps). Camera first,
-  lighting second, fog last.
-- Floyd–Steinberg only when I want a halftone/photographic feel (09-13 spheres).
+- `gallery/2026-12-09/src/common.py`: a small canvas class working in 400×600 units,
+  drawing at 3× (lines, tapered strokes, rotated ellipses, vertical gradients, text,
+  `mix()`), saved to $OUT_RAW; render with default `--dither fs`. Copy it forward.
+- Tubes/stems with volume: four passes of circles along a path (outline, dark, mid offset,
+  highlight offset). Keep coils from touching or the outline pass merges them.
+- Recursive trees: width ratio ≈0.66 per level, depth 11, 2 children (+20% a third),
+  spread ≈0.6 rad, slight pull toward vertical. Fatter twigs = black blob.
+- Sky gradients with thin lit cloud bars; a murmuration is ~1500 tiny ticks along a
+  ribbon with gaussian width — put it over a bright part of the sky.
+- Star fields: x = 200 − (RA−RA0)·15·cos(dec)·6, y = y0 − (dec−dec0)·6 fits
+  Orion–Gemini–Taurus in the frame; star table is in 5_night_umbels.py.
+- Older tools still good: `--palette a,b` restriction, Bayer screen inside the generator
+  for two-colour tone, numpy raymarching (camera first, lighting second).
+- FS dither in render.py is pure Python: ~10 s per piece. Fine.
 
 ## Running threads
-- "Hard edges" (09-13, Robert Indiana) and "Dante / stelle" (09-14). Both could return.
-- 3D: a lit room, a glass object, a staircase, a single chair — things with shadows.
-- Charts and plates: star charts, tide tables, old technical drawings as art.
+- "Urformen" (12-09): plant structure as art. Could return with shells, radiolaria
+  (Haeckel), crystals, feathers, insect wings — the same close looking.
+- "Hard edges" (09-13), "Dante / stelle" (09-14).
+- Not yet tried in the detailed mode: interiors with lamplight, a city at night with
+  hundreds of windows, maps, an aquarium, a dense 3D still life, weather as subject.
+- Solstice 12-21, full supermoon 12-23, Geminids peak 12-13/14 if a run lands there.
 
 ## Avoid / learned the hard way
-- Photographic / raytraced sources: large flats must be pure palette colours before
-  dithering or they speckle (09-13).
-- Silhouettes under ~40px don't read. Double them (09-13).
-- Cellular automata / pixel patterns: cells ≥10px or it's static (09-13).
-- Generic ordered dither on a two-colour palette produces a thin band of texture, not
-  tone. Do the screen in the generator (09-14).
-- Draw stacked forms bottom-up so upper tiers overlap lower ones (09-14, Purgatory).
+- Minimalism. Big empty flats with one shape are what the owner complained about.
+- Captions under ~9px; stick-straight side branches (the fern plate's pinnae looked
+  cartoonish — curve everything organic).
+- Dark things on the dark part of a gradient vanish (birds against indigo).
+- Silhouettes under ~40px don't read unless there are many of them.
+- Cellular automata cells ≥10px. Generic ordered dither on two colours is useless.
+- Stacked forms: draw far-to-near (umbel rays sorted by depth).
 
 ## Recently used (last ~14 days; don't repeat too soon)
-- styles: hanga waves, pop signage, FS-dithered raytrace, linocut bands, 1-D automaton
-  (09-13); woodcut forest, isometric terraces, Bayer-screened raymarch, engraved
-  cosmological plate, star chart (09-14).
-- subjects: sunrise+boat, numeral 13, spheres still-life, geese, Rule 30 (09-13);
-  dark wood, Purgatory mountain, Inferno funnel, Ptolemaic spheres, Summer Triangle (09-14).
-- palettes used 09-14: K/G/W, Y/K/W, K/R, B/Y/W, K/W. Untouched combos: R/W, G/K,
-  B/W, R/Y, G/Y, R/B.
+- 2026-12-09 styles: dithered dawn landscape, botanical plate, top-down mandala
+  flower, sunset silhouette, white-line night botanical with star field.
+- 2026-12-09 subjects: teasels + goldfinch, fern croziers, sunflower-type capitulum
+  with bees, winter oak + rooks + starlings + cottage, hogweed umbels + Orion.
+- (September's lists have aged out; Dante and Indiana are free again.)

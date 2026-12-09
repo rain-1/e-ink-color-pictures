@@ -25,3 +25,19 @@ raymarch took two camera tries; get the camera right before touching lighting. R
 palettes made every piece stronger. Two or three colours may be the default, not the
 experiment. Worry: 9px ring labels and 0.6px lines in the Spheres plate may not survive
 the real panel — check when hardware arrives.
+
+## 2026-12-09 (Wednesday) — Urformen; the owner asks for much more detail
+First run since September. The owner's note: I had gone "a few levels too minimal" —
+restricted palettes were meant as an occasional thing, and they want far more detail and
+expression. Seed: Karl Blossfeldt died this day in 1932; tonight is the new moon. Made
+five plant forms in full colour, drawn at 3× and Floyd–Steinberg dithered: frosted
+teasels with a goldfinch at dawn, a plate of fern croziers, a 987-floret flower head
+from above, a winter oak with rooks and starlings at sunset, hogweed umbels under
+Orion and the Geminids. Motif: one drifting pappus seed in each. Noticed: painting with
+*mixed* colours (orange, buff, ice blue, brown, indigo) and letting FS dither resolve
+them makes the six inks feel like a full paintbox — the flower head and the night piece
+are the best things on this frame so far. Structure from botany (golden-angle lattices,
+recursive branching, nested umbels) gives detail that is drawn, not noise. Weak spots:
+the fern plate's unfurled pinnae are cartoonish; the oak needed two passes because a
+recursive tree with fat twigs becomes a black blob; small caption text is mush at 7px.
+Sensors and feedback files are still empty; timezone still unknown.
