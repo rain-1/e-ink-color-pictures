@@ -11,8 +11,8 @@ def fbm(octs, base, ridged=False):
         im = Image.fromarray(rng.random((int(k * 1.5) + 2, k + 2)).astype(np.float32)).resize((W, H), Image.BICUBIC)
         a = np.asarray(im); out += (1 - np.abs(2 * a - 1) if ridged else a) * 0.55 ** o
     return out
-PEAKS = [(250, 170, 1500, 78, "PIZ ORMA"), (118, 98, 1150, 60, "Corn Alv"), (338, 338, 1100, 64, "Piz Sgrischus"), (58, 470, 760, 58, "Il Chapütsch"), (356, 528, 820, 66, "Munt Müsella")]
-h = 1650 + 420 * (1 - yy / 600) + 330 * fbm(6, 3, True) + 120 * fbm(3, 2)
+PEAKS = [(250, 170, 1350, 78, "PIZ ORMA"), (118, 98, 820, 60, "Corn Alv"), (338, 338, 1000, 64, "Piz Sgrischus"), (58, 470, 760, 58, "Il Chapütsch"), (356, 528, 820, 66, "Munt Müsella")]
+h = 1300 + 380 * (1 - yy / 600) + 300 * fbm(4, 2, True) + 120 * fbm(3, 2)
 for px, py, A, s, _ in PEAKS: h += A * np.exp(-(((xx - px) ** 2 + (yy - py) ** 2) / (2 * s * s)) ** 0.8)
 h += 420 * np.exp(-((xx - 190) ** 2 + (yy - 255) ** 2) / (2 * 42 ** 2))                 # a shoulder joining the tops
 vx = 70 + 0.42 * np.clip(yy - 260, 0, 999)                                              # the main valley, draining south
@@ -20,32 +20,38 @@ h -= 560 * np.exp(-((xx - vx) / 62) ** 2) * np.clip((yy - 200) / 200, 0, 1)
 LKX, LKY = 182, 352
 h -= 230 * np.exp(-((xx - LKX) ** 2 + (yy - LKY) ** 2) / (2 * 20 ** 2))
 h = np.asarray(Image.fromarray(h.astype(np.float32)).resize((W // 4, H // 4), Image.BILINEAR).resize((W, H), Image.BICUBIC))   # soften
+hs = np.asarray(Image.fromarray(h).resize((W // 24, H // 24), Image.BILINEAR).resize((W, H), Image.BICUBIC))      # water follows the broad shape
+fy, fx = np.gradient(hs)
 gy, gx = np.gradient(h); slope = np.hypot(gx, gy) * S                                   # metres per unit
 lake = (h < h[LKY * S, LKX * S] + 38) & (np.hypot(xx - LKX, yy - LKY) < 34)
 glac = (((xx - 292) / 62) ** 2 + ((yy - 118) / 52) ** 2 + 0.5 * fbm(3, 4) < 1.25) | (((xx - 150) / 44) ** 2 + ((yy - 52) / 40) ** 2 + 0.5 * fbm(3, 4) < 1.2)
-glac &= (h > 2450) & (slope < 26)
-forest = (h < 2080 + 90 * fbm(2, 9)) & ~lake
-shade = np.clip((gx + gy) * S / 26, -1, 1)                                               # light from the north-west
+glac &= (h > np.percentile(h, 62))
+STEEP = float(np.percentile(slope, 72))
+forest = (h < np.percentile(h, 34) + 90 * fbm(2, 9) - 45) & ~lake
+shade = np.clip((gx + gy) * S / (STEEP * 0.9), -1, 1)                                               # light from the north-west
 img = np.full((H, W, 3), 255, np.float32)
 img[forest] = FOR; img[glac] = ICE
-img *= (1 - 0.3 * np.clip(shade, 0, 1))[..., None]
+sh = (0.42 * np.clip(shade, 0, 1))[..., None]
+img = img * (1 - sh) + np.array(mix(B, K, 0.55), np.float32) * sh
+img[(shade < -0.45) & ~forest & ~glac] = mix(Y, WH, 0.72)                                # sunlit faces: a wash of yellow
 img[lake] = B
 def contour(step, wd):
     q = np.floor(h / step); m = np.zeros((H, W), bool)
     m[:-wd, :] |= q[:-wd, :] != q[wd:, :]; m[:, :-wd] |= q[:, :-wd] != q[:, wd:]
     return m
-c50, c250 = contour(50, 2), contour(250, 4)
-img[c50 & ~lake & ~glac] = BRN; img[c50 & glac] = B
-img[c250 & ~lake & ~glac] = mix(BRN, K, 0.45); img[c250 & glac] = mix(B, K, 0.3)
+c50, c250 = contour(100, 3), contour(500, 5)
+img[c50 & ~lake & ~glac] = R; img[c50 & glac] = B
+img[c250 & ~lake & ~glac] = mix(R, K, 0.6); img[c250 & glac] = mix(B, K, 0.3)
 c = C(Image.fromarray(img.astype(np.uint8)))
 H_ = lambda x, y: float(h[int(min(599.6, max(0, y)) * S), int(min(399.6, max(0, x)) * S)])
 G_ = lambda x, y: (float(gx[int(min(599.6, max(0, y)) * S), int(min(399.6, max(0, x)) * S)]), float(gy[int(min(599.6, max(0, y)) * S), int(min(399.6, max(0, x)) * S)]))
+TL = float(np.percentile(h, 45))
 # rock: fall-line hachures where it is steep and high; scree dots below them
 for _ in range(9000):
     x, y = random.uniform(0, 400), random.uniform(0, 600); g = G_(x, y); sl = math.hypot(*g) * S
-    if sl > 30 and H_(x, y) > 2250 and not glac[int(y * S), int(x * S)]:
-        L = 2.2 + sl * 0.035; c.line([(x, y), (x - g[0] / (sl / S) * L, y - g[1] / (sl / S) * L)], K, 0.5)
-    elif 20 < sl <= 30 and H_(x, y) > 2300 and random.random() < 0.5 and not glac[int(y * S), int(x * S)]: c.circ(x, y, 0.45, K)
+    if sl > STEEP and H_(x, y) > TL and not glac[int(y * S), int(x * S)]:
+        L = 2.4 + 2.5 * sl / STEEP; c.line([(x, y), (x - g[0] / (sl / S) * L, y - g[1] / (sl / S) * L)], K, 0.5)
+    elif STEEP * 0.7 < sl <= STEEP and H_(x, y) > TL and random.random() < 0.5 and not glac[int(y * S), int(x * S)]: c.circ(x, y, 0.45, K)
 # forest symbols
 for _ in range(1500):
     x, y = random.uniform(0, 400), random.uniform(0, 600)
@@ -59,14 +65,15 @@ for _ in range(260):
         g = G_(x, y); n = math.hypot(*g) + 1e-6; L = random.uniform(2, 5)
         c.line([(x - g[1] / n * L, y + g[0] / n * L), (x + g[1] / n * L, y - g[0] / n * L)], B, 0.6)
 # streams: steepest descent from the ice and the cirques
-def stream(x, y, w0=0.6):
+def stream(x, y, w0=0.8):
     pts = [(x, y)]
     for i in range(900):
-        g = G_(x, y); n = math.hypot(*g)
-        if n < 1e-4 or not (1 < x < 399 and 1 < y < 599) or lake[int(y * S), int(x * S)]: break
+        g = (float(fx[int(y * S), int(x * S)]), float(fy[int(y * S), int(x * S)])); n = math.hypot(*g)
+        if n < 1e-5 or not (1 < x < 399 and 1 < y < 599): break
         x -= g[0] / n * 0.9; y -= g[1] / n * 0.9; pts.append((x, y))
-    c.taper(pts[::3], w0, w0 + len(pts) * 0.0028, B)
+    c.taper(pts[::3], w0, w0 + len(pts) * 0.004, B)
 for sx, sy in ((300, 196), (205, 140), (150, 110), (212, 300), (292, 270), (130, 232), (300, 420), (95, 380), (182, 378), (110, 520), (300, 560), (40, 250), (340, 60)): stream(sx, sy)
+c.im.paste(Image.new('RGB', (W, H), B), mask=Image.fromarray((lake * 255).astype(np.uint8))); c.d = ImageDraw.Draw(c.im)
 # kilometre grid and frame
 for k in range(1, 4): c.line([(k * 100, 0), (k * 100, 600)], K, 0.4); c.text(k * 100 + 2, 7, str(782 + k), 8.5, K, F, "lm")
 for k in range(1, 6): c.line([(0, k * 100), (400, k * 100)], K, 0.4); c.text(3, k * 100 - 6, str(160 - k), 8.5, K, F, "lm")
@@ -83,17 +90,18 @@ def dashes(pts, col, w, on=4.0, off=2.6):
             if acc >= (on if draw else off) - 1e-6: acc, draw = 0.0, not draw
 smooth = [(PATH[i][0] * (1 - t) + PATH[i + 1][0] * t + 2.5 * math.sin((i + t) * 5), PATH[i][1] * (1 - t) + PATH[i + 1][1] * t + 2.5 * math.cos((i + t) * 4)) for i in range(len(PATH) - 1) for t in (0, 0.25, 0.5, 0.75)]
 dashes(smooth, R, 1.5)
-dashes([(184, 300), (204, 262), (226, 226), (242, 196), (250, 172)], R, 1.1, 1.4, 2.2)          # the climbers' line to the top
+dashes([(184, 300), (204, 262), (226, 226), (240, 196), (246, 176)], R, 1.1, 1.4, 2.2)          # the climbers' line to the top
 def label(x, y, t, size, col, font=F, anchor="mm"):
-    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1), (-0.7, -0.7), (0.7, 0.7), (-0.7, 0.7), (0.7, -0.7)): c.text(x + dx, y + dy, t, size, WH, font, anchor)
+    for dx, dy in [(1.5 * math.cos(k * 0.5236), 1.5 * math.sin(k * 0.5236)) for k in range(12)]: c.text(x + dx, y + dy, t, size, WH, font, anchor)
     c.text(x, y, t, size, col, font, anchor)
 for px, py, A, s, name in PEAKS:                               # find each true top near its seed and mark it
     best = max(((H_(px + dx, py + dy), px + dx, py + dy) for dx in range(-24, 25, 2) for dy in range(-24, 25, 2)), key=lambda t: t[0])
     z, tx, ty = best
     c.poly([(tx - 4.5, ty + 3.5), (tx, ty - 5), (tx + 4.5, ty + 3.5)], WH, K, 1.0); c.circ(tx, ty + 0.5, 0.9, K)
     lx = min(max(tx, 52), 348)
+    if A > 1300: TOP = (tx, ty)
     label(lx, ty - 14, name, 10.5 if A > 1400 else 9.5, K, FI); label(lx, ty + 12, f"{int(round(z))}", 9.5, K, F)
-flag(c, 250, 166, 15, R, K)                                    # the day's flag on the highest top
+flag(c, TOP[0] + 9, TOP[1] + 4, 14, R, K)                     # the day's flag beside the highest top
 hx, hy = 150, 420                                              # the hut
 c.poly([(hx - 5, hy - 4), (hx + 5, hy - 4), (hx + 5, hy + 4), (hx - 5, hy + 4)], K); c.poly([(hx - 3, hy - 2), (hx + 3, hy - 2), (hx + 3, hy + 2), (hx - 3, hy + 2)], R)
 label(hx - 9, hy + 1, "Chamanna", 9, K, F, "rm")

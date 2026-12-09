@@ -87,3 +87,83 @@ def bez(p0, p1, p2, p3, n=24):
 def rot(x, y, ang):
     ca, sa = math.cos(ang), math.sin(ang)
     return lambda u, v: (x + u * ca - v * sa, y + u * sa + v * ca)
+
+def dart(c, x, y, size, ang=0.0, col=WH, under=None, edge=K):
+    """the day's motif: one folded paper dart, nose toward +x before rotation."""
+    P = rot(x, y, ang)
+    c.poly([P(size, 0), P(-size * 0.55, size * 0.34), P(-size * 0.3, 0)], under or mix(col, K, 0.35), edge, 0.5)
+    c.poly([P(size, 0), P(-size * 0.7, -size * 0.36), P(-size * 0.3, 0)], col, edge, 0.5)
+    c.line([P(size, 0), P(-size * 0.3, 0)], edge, 0.5)
+
+def flyer():
+    """A 1903-pattern canard biplane in metres: x span, y aft, z up. Returns (surfaces, lines, props, balls)."""
+    surfs, lines = [], []
+    for z in (0.0, 1.88):
+        w = [(-6.15, -1, z), (6.15, -1, z), (6.15, 0.55, z), (5.85, 1.0, z), (-5.85, 1.0, z), (-6.15, 0.55, z)]
+        surfs.append(("wing", w, [((x, -1, z), (x, 1, z)) for x in np.arange(-5.74, 5.75, 0.41)]))
+    for z in (0.35, 1.15):
+        e = [(-1.85, -3.5, z), (-1.5, -3.9, z), (1.5, -3.9, z), (1.85, -3.5, z), (1.5, -3.1, z), (-1.5, -3.1, z)]
+        surfs.append(("elev", e, [((x, -3.9, z), (x, -3.1, z)) for x in (-1.2, -0.6, 0, 0.6, 1.2)]))
+    for x in (-0.25, 0.25):
+        r = [(x, 2.3, 0.1), (x, 2.9, 0.1), (x, 2.9, 1.9), (x, 2.3, 1.9)]
+        surfs.append(("rudder", r, [((x, 2.3, z), (x, 2.9, z)) for z in (0.55, 1.0, 1.45)]))
+    surfs.append(("pilot", [(-0.78, -1.0, 0.14), (-0.3, -1.0, 0.14), (-0.3, 0.75, 0.14), (-0.78, 0.75, 0.14)], []))
+    surfs.append(("engine", [(0.3, -0.4, 0.42), (0.8, -0.4, 0.42), (0.8, 0.45, 0.42), (0.3, 0.45, 0.42)], []))
+    surfs.append(("engine", [(0.3, -0.4, 0.0), (0.8, -0.4, 0.0), (0.8, -0.4, 0.42), (0.3, -0.4, 0.42)], []))
+    surfs.append(("engine", [(0.3, -0.4, 0.0), (0.3, 0.45, 0.0), (0.3, 0.45, 0.42), (0.3, -0.4, 0.42)], []))
+    xs = [-6 + 1.5 * k for k in range(9)]
+    for y in (-0.85, 0.45):
+        for k, x in enumerate(xs):
+            lines.append(((x, y, 0), (x, y, 1.88), "strut"))
+            if k < 8 and k not in (3, 4):
+                lines.append(((x, y, 0), (xs[k + 1], y, 1.88), "wire")); lines.append(((x, y, 1.88), (xs[k + 1], y, 0), "wire"))
+    for x in (-0.75, 0.75):
+        lines += [((x, 1.0, -0.3), (x, -2.7, -0.3), "skid"), ((x, -2.7, -0.3), (x, -3.5, 0.35), "skid"), ((x, -3.5, 0.35), (x, -3.5, 1.15), "strut"),
+                  ((x, -1, 1.88), (x, -3.5, 1.15), "boom"), ((x, -0.85, 0), (x, -0.85, -0.3), "strut"), ((x, 0.45, 0), (x, 0.45, -0.3), "strut"),
+                  ((x, -2.2, -0.3), (x, -1, 1.88), "wire")]
+    for x in (-0.25, 0.25):
+        lines += [((x, 1, 1.88), (x, 2.3, 1.9), "boom"), ((x, 1, 0), (x, 2.3, 0.1), "boom")]
+    props = []
+    for x in (-1.45, 1.45):
+        props.append(((x, 1.3, 0.95), 1.28))
+        lines += [((x, 0.45, 0), (x, 1.3, 0.95), "boom"), ((x, 0.45, 1.88), (x, 1.3, 0.95), "boom"), ((0.55, 0.3, 0.3), (x, 1.25, 0.95), "wire")]
+    lines.append(((0.95, -0.85, 0), (0.95, -0.85, 1.5), "tank"))
+    return surfs, lines, props, [((-0.54, -1.18, 0.24), 0.15)]
+
+def draw_flyer(c, T, sc, fills, edge, lw, rib, prop_cols, spin=0.6):
+    """T maps (x, y, z) -> (sx, sy, depth); painter's order, far first."""
+    surfs, lines, props, balls = flyer()
+    W_ = {"strut": 1.0, "wire": 0.42, "skid": 1.2, "boom": 0.75, "tank": 2.0}
+    items = []
+    for kind, pts, ribs in surfs:
+        P = [T(p) for p in pts]; items.append((sum(p[2] for p in P) / len(P) + (0.02 if kind != "wing" else 0), "s", kind, P, ribs))
+    for p, q, kind in lines:
+        a, b = T(p), T(q); items.append(((a[2] + b[2]) / 2, "l", kind, (a, b), None))
+    for ctr, r in props:
+        items.append((T(ctr)[2], "p", None, (ctr, r), None))
+    for ctr, r in balls:
+        items.append((T(ctr)[2] - 0.05, "b", None, (ctr, r), None))
+    for d, typ, kind, data, ribs in sorted(items, key=lambda it: -it[0]):
+        if typ == "s":
+            c.poly([(p[0], p[1]) for p in data], fills[kind], edge, lw)
+            for p, q in ribs:
+                a, b = T(p), T(q); c.line([a[:2], b[:2]], rib, max(0.35, lw * 0.6))
+        elif typ == "l":
+            c.line([data[0][:2], data[1][:2]], edge, max(0.4, W_[kind] * lw * 1.5))
+        elif typ == "p":
+            (x, y, z), r = data
+            ring = [T((x + r * math.cos(a), y, z + r * math.sin(a)))[:2] for a in [i * math.pi / 18 for i in range(37)]]
+            c.line(ring, prop_cols[0], max(0.4, lw * 0.7))
+            for a in (spin, spin + 0.5, spin + math.pi, spin + math.pi + 0.5):
+                c.line([T((x, y, z))[:2], T((x + r * math.cos(a), y, z + r * math.sin(a)))[:2]], prop_cols[1], lw * 2.2)
+            c.circ(*T((x, y, z))[:2], lw * 2, edge)
+        else:
+            c.circ(*T(data[0])[:2], data[1] * sc, fills["pilot"], edge, lw)
+
+def view(yaw, pitch, sc, ox, oy):
+    cy, sy_, cp, sp = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch)
+    def T(p):
+        x, y, z = p
+        x1, y1 = x * cy - y * sy_, x * sy_ + y * cy
+        return (ox + sc * x1, oy - sc * (z * cp + y1 * sp), y1 * cp - z * sp)
+    return T

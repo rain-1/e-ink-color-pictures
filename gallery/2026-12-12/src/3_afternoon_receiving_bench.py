@@ -48,8 +48,8 @@ for bx in (168, 372): c.poly([(bx - 4, 240), (bx + 4, 240), (bx + 4, 262), (bx -
 for i in range(6):
     x = 176 + i * 40; yb = 229
     cyl(x, yb, 30, 78, GLASS, ICE, WH, top=WH)
-    c.rect(x - 15, yb - 50, x + 15, yb, mix(K, WH, 0.72)); c.rect(x + 6, yb - 50, x + 15, yb, mix(K, WH, 0.4)); c.rect(x - 10, yb - 50, x - 6, yb, WH)      # tinfoil coat
-    c.ell(x, yb - 50, 15, 4.5, 0, mix(K, WH, 0.72), K, 0.4); c.ell(x, yb, 15, 4.8, 0, mix(K, WH, 0.4))
+    c.rect(x - 15, yb - 50, x + 15, yb, mix(DB, WH, 0.72)); c.rect(x + 6, yb - 50, x + 15, yb, mix(DB, WH, 0.4)); c.rect(x - 10, yb - 50, x - 6, yb, WH)      # tinfoil coat
+    c.ell(x, yb - 50, 15, 4.5, 0, mix(DB, WH, 0.72), K, 0.4); c.ell(x, yb, 15, 4.8, 0, mix(DB, WH, 0.4))
     for j in range(6): c.line([(x - 14 + j * 5.5, yb - 46), (x - 12 + j * 5.5, yb - 4)], K, 0.3)
     c.ell(x, yb - 78, 11, 3.2, 0, BR, K, 0.5); c.line([(x, yb - 78), (x, yb - 96)], BRASS, 2.2); c.line([(x - 1.2, yb - 78), (x - 1.2, yb - 96)], K, 0.4)
     c.circ(x, yb - 100, 5.2, BRASS, K, 0.6); c.circ(x - 1.6, yb - 101.6, 1.5, WH)
@@ -80,7 +80,7 @@ for i in range(4):
     cyl(x, yb, 31, 62, GLASS, ICE, WH, top=GLASS)
     c.rect(x - 15.5, yb - 36, x + 15.5, yb, mix(B, WH, 0.45)); c.rect(x + 6, yb - 36, x + 15.5, yb, mix(B, WH, 0.2)); c.ell(x, yb - 36, 15.5, 4.2, 0, mix(B, WH, 0.3), B, 0.4)     # the acid
     c.ell(x, yb, 15.5, 4.8, 0, mix(B, WH, 0.2))
-    c.rect(x - 9, yb - 74, x - 4, yb - 4, K); c.rect(x + 3, yb - 72, x + 8, yb - 6, mix(K, WH, 0.6), K, 0.4)                    # carbon and zinc
+    c.rect(x - 9, yb - 74, x - 4, yb - 4, K); c.rect(x + 3, yb - 72, x + 8, yb - 6, mix(DB, WH, 0.6), K, 0.4)                    # carbon and zinc
     c.rect(x - 10.5, yb - 80, x - 2.5, yb - 74, BRASS, K, 0.4); c.rect(x + 1.5, yb - 78, x + 9.5, yb - 72, BRASS, K, 0.4)
     c.line([(x - 12, yb - 58), (x - 12, yb - 8)], WH, 0.8)
     if i < 3: c.line([(x + 5.5, yb - 78), (x + 18, yb - 92), (x + 31.5, yb - 80)], K, 1.8); c.line([(x + 5.5, yb - 78), (x + 18, yb - 92), (x + 31.5, yb - 80)], R, 1.0)
@@ -112,13 +112,13 @@ for px in (150, 262):                                                # brass pil
     c.rect(px - 3.6, 428, px + 3.6, 476, K); c.rect(px - 2.8, 428, px + 2.8, 476, BRASS); c.line([(px - 1.2, 430), (px - 1.2, 474)], WH, 0.7)
     c.ell(px, 477, 8, 3, 0, BRASS, K, 0.5); c.circ(px, 426, 4.6, BRASS, K, 0.6); c.circ(px - 1.2, 424.6, 1.2, WH)
 c.rect(150, 436, 262, 448, K); c.rect(151, 437, 261, 447, GLASS); c.line([(152, 439), (260, 439)], WH, 1.2); c.line([(152, 446), (260, 446)], ICE, 0.9)    # glass tube
-c.rect(156, 438, 198, 446, mix(K, WH, 0.65), K, 0.4); c.rect(214, 438, 256, 446, mix(K, WH, 0.65), K, 0.4)                            # silver plugs
+c.rect(156, 438, 198, 446, mix(DB, WH, 0.65), K, 0.4); c.rect(214, 438, 256, 446, mix(DB, WH, 0.65), K, 0.4)                            # silver plugs
 for _ in range(60): c.circ(random.uniform(199, 213), random.uniform(441, 446), 0.6, K)                                             # the filings
 for bx in (190, 222):                                                # tapper: two bobbins and a hammer
     c.rect(bx - 9, 462, bx + 9, 486, K); c.rect(bx - 8, 464, bx + 8, 484, R)
     for j in range(7): c.line([(bx - 8, 466 + j * 2.8), (bx + 8, 466 + j * 2.8)], BR, 0.5)
     c.rect(bx - 10, 460, bx + 10, 464, BUFF, K, 0.4); c.rect(bx - 10, 484, bx + 10, 488, BUFF, K, 0.4)
-c.line([(176, 458), (236, 456)], K, 2.4); c.line([(176, 457.6), (236, 455.6)], mix(K, WH, 0.7), 1.0); c.line([(206, 457), (206, 451)], K, 1.6); c.circ(206, 450.4, 2.6, BRASS, K, 0.5)
+c.line([(176, 458), (236, 456)], K, 2.4); c.line([(176, 457.6), (236, 455.6)], mix(DB, WH, 0.7), 1.0); c.line([(206, 457), (206, 451)], K, 1.6); c.circ(206, 450.4, 2.6, BRASS, K, 0.5)
 for tx in (128, 282):
     c.circ(tx, 484, 4.5, BRASS, K, 0.6); c.circ(tx, 484, 1.6, K)
 # ---- wires: aerial from the window, battery to board, board to coil
@@ -138,15 +138,15 @@ ex, ey, ea = 342, 540, -0.5
 ca, sa = math.cos(ea), math.sin(ea)
 def E(u, v): return (ex + u * ca - v * sa, ey + u * sa + v * ca)
 shadow(346, 556, 50, 10)
-c.poly([E(-34, -8), E(24, -11), E(24, 11), E(-34, 8)], K); c.poly([E(-32, -5), E(22, -8), E(22, -3), E(-32, -1)], mix(K, WH, 0.45))
-c.ell(*E(30, 0), 9, 25, ea, K); c.ell(*E(34, 0), 8, 24, ea, mix(K, WH, 0.3), K, 0.6); c.ell(*E(35, 0), 5, 16, ea, K); c.ell(*E(35.5, 0), 2, 6, ea, mix(K, WH, 0.5))
+c.poly([E(-34, -8), E(24, -11), E(24, 11), E(-34, 8)], K); c.poly([E(-32, -5), E(22, -8), E(22, -3), E(-32, -1)], mix(DB, WH, 0.45))
+c.ell(*E(30, 0), 9, 25, ea, K); c.ell(*E(34, 0), 8, 24, ea, mix(DB, WH, 0.3), K, 0.6); c.ell(*E(35, 0), 5, 16, ea, K); c.ell(*E(35.5, 0), 2, 6, ea, mix(DB, WH, 0.5))
 c.ell(*E(-35, 0), 4, 8.5, ea, BRASS, K, 0.5)
 # ---- Morse key
 shadow(70, 560, 62, 12)
 c.poly([(18, 534), (124, 534), (134, 562), (8, 562)], MAH, K, 0.8); c.rect(8, 562, 134, 570, BR, K, 0.7)
 for px in (60, 82): c.rect(px - 3, 518, px + 3, 544, BRASS, K, 0.5)
 c.poly([(22, 520), (118, 526), (118, 531), (22, 527)], K); c.poly([(24, 521), (116, 527), (116, 528.6), (24, 523)], BRASS)
-c.ell(26, 513, 13, 4.2, 0, K); c.rect(22, 514, 30, 522, K); c.ell(26, 511.6, 9, 2.4, 0, mix(K, WH, 0.45))
+c.ell(26, 513, 13, 4.2, 0, K); c.rect(22, 514, 30, 522, K); c.ell(26, 511.6, 9, 2.4, 0, mix(DB, WH, 0.45))
 c.rect(108, 530, 116, 546, BRASS, K, 0.5); c.circ(71, 522, 2.4, BRASS, K, 0.4); c.circ(30, 550, 3.2, BRASS, K, 0.5); c.circ(112, 552, 3.2, BRASS, K, 0.5)
 # ---- the notebook: what was heard
 def N(u, v): return (150 + u * 0.98 - v * 0.2, 540 + u * 0.16 + v * 0.86)
