@@ -116,3 +116,25 @@ def vole(c, x, y, sc=1.0, d=1, fur=None, line=K, curled=False):
     c.circ(*P(8, -1.2), 0.9 * sc, K); c.circ(*P(10.8, 0.4), 0.8 * sc, mix(R, WH, 0.3))
     for u in (-4, 3): c.line([P(u, 4.5), P(u + 1.5, 6)], line, 0.7 * sc)
     for v in (-1, 1): c.line([P(10.5, 0.5), P(14, 0.5 + v * 1.6)], line, 0.3)
+
+# ---- addition for 2026-12-21
+def lantern(c, x, y, s=1.0, glow=None, frame=K):
+    """the day's motif: one small storm lantern, lit. (x, y) is the middle of the glass."""
+    if glow: c.circ(x, y, 9 * s, glow)
+    c.line([(x - 3 * s, y - 5.5 * s), (x - 3.4 * s, y - 9 * s), (x, y - 11 * s), (x + 3.4 * s, y - 9 * s), (x + 3 * s, y - 5.5 * s)], frame, max(0.5, 0.6 * s))
+    c.poly([(x - 3.6 * s, y - 4 * s), (x + 3.6 * s, y - 4 * s), (x + 3.6 * s, y + 4 * s), (x - 3.6 * s, y + 4 * s)], Y, frame, max(0.5, 0.7 * s))
+    c.poly([(x - 4.4 * s, y - 4 * s), (x - 2 * s, y - 6.6 * s), (x + 2 * s, y - 6.6 * s), (x + 4.4 * s, y - 4 * s)], frame)
+    c.poly([(x - 4.4 * s, y + 4 * s), (x + 4.4 * s, y + 4 * s), (x + 3.4 * s, y + 5.8 * s), (x - 3.4 * s, y + 5.8 * s)], frame)
+    c.ell(x, y + 0.4 * s, 1.3 * s, 2.5 * s, 0, WH); c.line([(x, y - 4 * s), (x, y + 4 * s)], frame, 0.35)
+
+def person(c, x, y, h, coat=K, hat=None, skin=K, arm=0.0, scarf=None, line=None):
+    """small standing figure, feet at (x, y), height h. arm: -1 left raised .. +1 right raised"""
+    w = h * 0.2
+    for sx in (-1, 1): c.line([(x + sx * w * 0.45, y - h * 0.42), (x + sx * w * 0.55, y)], K, max(0.9, h * 0.075))
+    c.poly([(x - w * 0.75, y - h * 0.8), (x + w * 0.75, y - h * 0.8), (x + w * 1.05, y - h * 0.3), (x - w * 1.05, y - h * 0.3)], coat, line, 0.5)
+    for sx in (-1, 1):
+        up = arm * sx > 0
+        c.line([(x + sx * w * 0.75, y - h * 0.76), (x + sx * w * 1.5, y - h * (0.98 if up else 0.5))], coat, max(0.9, h * 0.07))
+    c.circ(x, y - h * 0.9, h * 0.1, skin, line, 0.4)
+    if hat: c.poly([(x - h * 0.11, y - h * 0.94), (x, y - h * 1.1), (x + h * 0.11, y - h * 0.94)], hat)
+    if scarf: c.line([(x - w * 0.6, y - h * 0.8), (x + w * 0.6, y - h * 0.8)], scarf, max(0.9, h * 0.06))

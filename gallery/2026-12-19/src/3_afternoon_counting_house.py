@@ -23,11 +23,11 @@ for k in range(40): x = random.uniform(0, 400); y = random.uniform(524, 598); c.
 X0, X1, Y0, Y1 = 14, 232, 22, 438
 c.rect(X0 - 5, Y0 - 8, X1 + 5, Y1, DBR, K, 0.8); c.rect(X0 - 9, Y0 - 14, X1 + 9, Y0 - 7, BROWN, K, 0.7)
 c.rect(X0, Y0, X1, Y1 - 4, K)
-SPINE = [DR, R, BROWN, DBR, IND, DDG, K, TAN, DR, BROWN, mix(R, K, 0.6), B]
+SPINE = [DR, R, BROWN, mix(B, K, 0.25), DG, TAN, TAN, DR, BROWN, R, B, mix(OR, K, 0.25), mix(Y, K, 0.3), CREAM]
 def ledger(x, yb, w, h, col, lean=0.0):
     P = lambda u, v: (x + u + lean * v, yb - v)
     c.poly([P(0, 0), P(w, 0), P(w, h), P(0, h)], col, K if col != K else BROWN, 0.5)
-    gold = Y if col not in (TAN,) else K
+    gold = Y if col not in (TAN, CREAM) else R
     for f in (0.12, 0.18, 0.82, 0.88): c.line([P(0.6, h * f), P(w - 0.6, h * f)], gold, 0.5)
     if w > 6:                                                       # paper label with a scrawl
         c.poly([P(1, h * 0.46), P(w - 1, h * 0.46), P(w - 1, h * 0.7), P(1, h * 0.7)], CREAM, K, 0.3)

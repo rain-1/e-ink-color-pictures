@@ -18,11 +18,11 @@ for x0, w, L in ((40, 26, 420), (118, 16, 330), (170, 34, 470), (262, 20, 380), 
 def kelp(x0, top, amp, w, stipe, blade, rib, far=False, ph=0.0):
     n = 60
     pts = [(x0 + amp * math.sin(t * 5.2 + ph) * (0.3 + t) + 26 * t * math.sin(ph), 600 - (600 - top) * t) for t in [i / n for i in range(n + 1)]]
-    for i in range(2, n, 2 if far else 3):                                            # blades, alternate sides
-        x, y = pts[i]; sg = 1 if (i // (2 if far else 3)) % 2 else -1
-        L = w * (5.5 + 2 * math.sin(i * 1.7)); droop = 0.5 + 0.3 * math.sin(i * .9 + ph)
+    for i in range(2, n, 2 if far else 4):                                            # blades, alternate sides
+        x, y = pts[i]; sg = 1 if (i // (2 if far else 4)) % 2 else -1
+        L = w * ((5.5 if far else 8.5) + 2 * math.sin(i * 1.7)); droop = 0.5 + 0.3 * math.sin(i * .9 + ph)
         mid = [(x + sg * L * t, y - L * .25 * math.sin(t * 2.6) + L * droop * t * t) for t in [j / 10 for j in range(11)]]
-        wd = lambda t: w * 1.15 * math.sin(math.pi * min(1, t * 1.02 + .03) ** .7)
+        wd = lambda t: w * (1.15 if far else 1.55) * math.sin(math.pi * min(1, t * 1.02 + .03) ** .7)
         up = [(mx, my - wd(j / 10) * (1 + .18 * math.sin(j * 2.2))) for j, (mx, my) in enumerate(mid)]
         dn = [(mx, my + wd(j / 10) * (1 + .18 * math.cos(j * 2.6))) for j, (mx, my) in enumerate(mid)]
         c.poly(up + dn[::-1], blade, None if far else K, 0.45)
@@ -48,10 +48,10 @@ c.circ(sx + 50, sy - 1, 1.5, K); c.circ(sx + 50.4, sy - 1.4, .5, WH)
 for k in range(3): c.line([(sx + 58, sy + 3), (sx + 68, sy + 1 + k * 3)], LG, 0.35)
 for k in range(7): c.circ(sx + 66 + k * 2, sy - 14 - k * 13 + 3 * math.sin(k), 1.2 + .3 * k, None, WH, 0.5)
 # a school of silversides turning in a shaft
-for k in range(90):
-    a = k * 0.21; r = 18 + 46 * ((k * 37) % 17) / 17
+for k in range(64):
+    a = k * 0.3; r = 18 + 46 * ((k * 37) % 17) / 17
     x, y = 118 + r * math.cos(a) * 1.5, 250 + r * math.sin(a) * .55 + 10 * math.sin(k)
-    c.fish(x, y, 8.5, 0.25 * math.sin(a) + (0 if math.sin(a) < 0 else math.pi), WH if k % 3 else ICE, ICE, K, 0.2, eye=False)
+    c.fish(x, y, 12, 0.25 * math.sin(a) + (0 if math.sin(a) < 0 else math.pi), WH if k % 3 else ICE, ICE, K, 0.2, eye=False)
 # rocks on the bottom
 def rock(x, y, w, h):
     pts = smooth([(x - w, 600), (x - w * .9, y + h * .5), (x - w * .5, y + h * .08), (x, y), (x + w * .55, y + h * .1), (x + w * .95, y + h * .55), (x + w, 600)], 5)
@@ -69,8 +69,8 @@ def urchin(x, y, r, col):
         c.line([(x, y), (x + L * math.cos(a), y + L * math.sin(a) * .9)], K, 0.9); c.line([(x, y), (x + L * .93 * math.cos(a), y + L * .93 * math.sin(a) * .9)], col, 0.5)
     c.circ(x, y, r, col, K, 0.5); c.circ(x - r * .3, y - r * .3, r * .22, WH)
 PUR = mix(R, B, 0.5)
-for ux, uy, ur in ((36, 536, 6), (58, 548, 5), (100, 566, 6.5), (300, 530, 6), (352, 548, 7), (214, 574, 5.5), (376, 574, 5)): urchin(ux, uy, ur, PUR if ur != 6 else mix(R, K, .2))
-c.star(152, 560, 12, 0.3, OR, K, WH)
+for ux, uy, ur in ((36, 536, 6), (58, 548, 5), (100, 566, 6.5), (300, 530, 6), (352, 548, 7), (214, 574, 5.5), (376, 574, 5)): urchin(ux, uy - 4, ur * 1.5, PUR if ur != 6 else mix(R, K, .2))
+c.star(152, 556, 15, 0.3, OR, K, WH)
 # near kelp
 near = [kelp(70, -30, 16, 6.2, DOL, OL, DOL, False, 0.8), kelp(204, -20, 18, 7, DOL, mix(Y, G, .3), DOL, False, 2.6), kelp(336, -40, 15, 6, DOL, OL, DOL, False, 4.6)]
 for pts in near:                                                                       # holdfasts
