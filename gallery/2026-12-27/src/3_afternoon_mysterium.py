@@ -60,7 +60,7 @@ def ball(x, y, r, col):
     for i in range(10): t = i / 9; c.circ(x - r * 0.3 * t, y - r * 0.3 * t, r * (1 - 0.75 * t), mix(mix(col, K, 0.4), mix(col, WH, 0.75), t))
 # ---- the tiled floor and the turned brass stand
 for i in range(-14, 15):
-    c.line([(170 + i * 14, 500), (170 + i * 62, 600)], K, 0.6)
+    c.line([(162 + i * 14, 500), (162 + i * 62, 600)], K, 0.6)
 for j in range(8):
     yy = 500 + 100 * (j / 7) ** 1.6; c.line([(0, yy), (400, yy)], K, 0.6 + j * 0.1)
 for j in range(7):
@@ -68,17 +68,17 @@ for j in range(7):
     for i in range(-14, 14):
         if (i + j) % 2 == 0:
             f0, f1 = 14 + 48 * (y0 - 500) / 100, 14 + 48 * (y1 - 500) / 100
-            c.poly([(170 + i * f0, y0), (170 + (i + 1) * f0, y0), (170 + (i + 1) * f1, y1), (170 + i * f1, y1)], K if (i * j) % 3 else R)
+            c.poly([(162 + i * f0, y0), (162 + (i + 1) * f0, y0), (162 + (i + 1) * f1, y1), (162 + i * f1, y1)], K if (i * j) % 3 else R)
 c.poly([(0, 492), (400, 492), (400, 500), (0, 500)], K)
 prof = [(46, 534), (44, 526), (30, 520), (18, 512), (12, 500), (9, 470), (16, 462), (16, 454), (7, 446), (6, 420), (12, 410), (22, 402), (40, 396), (62, 380), (80, 360)]
-c.ell(170, 540, 56, 9, 0, K)
-c.poly([(170 - x, y) for x, y in prof] + [(170 + x, y) for x, y in prof[::-1]], ORG, K, 1.0)
-c.poly([(170 - x * 0.55 - 1, y) for x, y in prof[:13]] + [(170 - x * 0.2, y) for x, y in prof[12::-1]], mix(Y, WH, 0.55))
-c.poly([(170 + x * 0.5, y) for x, y in prof[:13]] + [(170 + x * 0.95, y) for x, y in prof[12::-1]], mix(ORG, BRN, 0.6))
+c.ell(162, 540, 56, 9, 0, K)
+c.poly([(162 - x, y) for x, y in prof] + [(162 + x, y) for x, y in prof[::-1]], ORG, K, 1.0)
+c.poly([(162 - x * 0.55 - 1, y) for x, y in prof[:13]] + [(162 - x * 0.2, y) for x, y in prof[12::-1]], mix(Y, WH, 0.55))
+c.poly([(162 + x * 0.5, y) for x, y in prof[:13]] + [(162 + x * 0.95, y) for x, y in prof[12::-1]], mix(ORG, BRN, 0.6))
 for y in (526, 512, 500, 462, 454, 446, 410, 402): 
-    hw = np.interp(-y, [-p[1] for p in prof], [p[0] for p in prof]); c.line([(170 - hw, y), (170 + hw, y)], K, 0.7)
+    hw = np.interp(-y, [-p[1] for p in prof], [p[0] for p in prof]); c.line([(162 - hw, y), (162 + hw, y)], K, 0.7)
 # ---- main model: Saturn's sphere, the cube, Jupiter's sphere, the tetrahedron, and Mars as a red ball
-MCX, MCY, MS = 170, 222, 142
+MCX, MCY, MS = 162, 222, 142
 pr = view(MCX, MCY, MS); items = []
 sphere(pr, RAD[0], K, items); beams(pr, "cube", RAD[0], B, 5.2, items)
 sphere(pr, RAD[1], R, items, nm=8, lats=(-45, 0, 45), w=0.7); beams(pr, "tetra", RAD[1], G, 4.2, items)
@@ -92,22 +92,21 @@ for s in (-1, 1):
     c.line([(MCX + mr * math.cos(a), MCY + mr * math.sin(a)), (ICX + IR * math.cos(a), ICY + IR * math.sin(a))], K, 0.7)
 c.circ(ICX, ICY, IR + 5, K); c.circ(ICX, ICY, IR + 2.5, ORG); c.circ(ICX, ICY, IR, WH, K, 1.0)
 pr2 = view(ICX, ICY, IR * 0.9 / RAD[2]); items = []
-sphere(pr2, RAD[2], R, items, nm=6, lats=(0,), w=0.6); beams(pr2, "dodeca", RAD[2], B, 3.0, items)
-sphere(pr2, RAD[3], B, items, nm=4, lats=(0,), w=0.5); beams(pr2, "icosa", RAD[3], G, 2.2, items)
+sphere(pr2, RAD[2], R, items, nm=2, lats=(0,), w=0.6); beams(pr2, "dodeca", RAD[2], B, 3.0, items)
+beams(pr2, "icosa", RAD[3], G, 2.2, items)
 beams(pr2, "octa", RAD[4], R, 1.8, items)
 back = [t for t in items if t[0] <= 0]; front = [t for t in items if t[0] > 0]
-paint(back, 0); ball(ICX, ICY, IR * 0.9 * RAD[5] / RAD[2] * 0.9, ORG); c.circ(ICX, ICY, 3, Y, K, 0.6); paint(front, 0)
+paint(back, 0); ball(ICX, ICY, IR * 0.9 * RAD[5] / RAD[2] * 0.6, ORG); c.circ(ICX, ICY, 3, Y, K, 0.6); paint(front, 0)
 # ---- lettering: the order of the heavens
-c.text(200, 17, "MYSTERIUM COSMOGRAPHICUM", 11.5, K, SERB, spacing=2.2); c.text(200, 32, "Tübingen  ·  1596", 9.5, R, SER)
+c.text(200, 17, "MYSTERIUM COSMOGRAPHICUM", 11.5, K, SERB, spacing=2.2); c.text(200, 32, "Tübingen  ·  1596", 9.5, K, SER)
 rows = [("♄", "Saturn", K, None), (None, "cube", B, 1), ("♃", "Jupiter", R, None), (None, "tetrahedron", G, 1), ("♂", "Mars", R, None), (None, "dodecahedron", B, 1),
         ("♁", "Earth", B, None), (None, "icosahedron", G, 1), ("♀", "Venus", R, None), (None, "octahedron", R, 1), ("☿", "Mercury", ORG, None)]
 for i, (sym, name, col, sol) in enumerate(rows):
     y = 60 + i * 23.5
     if sol:
-        c.line([(322, y), (334, y)], K, 4.6); c.line([(323, y), (333, y)], col, 3.2); c.text(338, y, name, 9, K, SER, anchor="lm")
+        c.line([(315, y), (327, y)], K, 4.6); c.line([(316, y), (326, y)], col, 3.2); c.text(331, y, name, 9, K, SER, anchor="lm")
     else:
-        c.circ(328, y, 7.5, WH, col, 1.3); c.text(328, y, sym, 11, K, SAN); c.text(340, y, name, 9.5, K, SERB, anchor="lm")
-    if i < 10: c.line([(328, y + 8.5), (328, y + 15)], K, 0.6)
-crystal(c, 40, 440, 17, 12, WH, WH, WH)
-c.text(86, 566, "", 9, K, SER)
+        c.circ(321, y, 7.5, WH, col, 1.3); c.text(321, y, sym, 11, K, SAN); c.text(333, y, name, 9.5, K, SERB, anchor="lm")
+    if i < 10: c.line([(321, y + 8.5), (321, y + 15)], K, 0.6)
+for x, y, r, sd in ((40, 440, 17, 12), (84, 398, 9, 4), (28, 372, 7, 8), (262, 62, 9, 21), (36, 70, 12, 33), (236, 478, 8, 2)): crystal(c, x, y, r, sd, WH, WH, WH)
 c.save()
