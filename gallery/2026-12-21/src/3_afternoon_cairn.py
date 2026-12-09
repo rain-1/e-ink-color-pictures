@@ -2,18 +2,18 @@
 import math, random
 from common import *
 rnd = random.Random(3200)
-ICE = mix(B, WH, 0.55); OR = mix(Y, R, 0.5); DR = mix(R, K, 0.55); GREY = mix(K, WH, 0.62); PALE = mix(Y, WH, 0.5); DB = mix(B, K, 0.5)
+ICE = mix(B, WH, 0.55); OR = mix(Y, R, 0.5); DR = mix(R, K, 0.55); GREY = mix(B, WH, 0.82); PALE = mix(Y, WH, 0.5); DB = mix(B, K, 0.5)
 F = "DejaVuSans-Bold.ttf"
 GL = 392; FL = 384                                           # ground level outside; passage floor
-MX = 232                                                     # mound centre
-def dome(x): t = (x - MX) / 236; return GL - 268 * max(0, 1 - t * t) ** 0.62
+MX = 250                                                     # mound centre
+def dome(x): t = (x - MX) / 202; return GL - 262 * max(0, 1 - t * t) ** 0.62
 c = C(WH)
 # sky: mid-afternoon and already sunset — bars of cloud, the sun on the south-west horizon, geese
 for i in range(26):
-    y = 8 + i * 15; col = (B, ICE, ICE, PALE, Y, OR, R)[min(6, i // 4)]
-    for k in range(5):
-        x0 = rnd.uniform(-40, 380); L = rnd.uniform(40, 150); c.poly([(x0, y), (x0 + L / 2, y - 2.5), (x0 + L, y), (x0 + L / 2, y + 2)], col)
-c.circ(-2, FL - 26, 44, PALE); c.circ(-2, FL - 26, 33, Y); c.circ(-2, FL - 26, 23, OR)
+    y = 8 + i * 15; col = (B, ICE, ICE, PALE, Y, OR, R, R)[min(7, i // 3)]
+    for k in range(9):
+        x0 = rnd.uniform(-40, 380); L = rnd.uniform(40, 150); c.poly([(x0, y), (x0 + L / 2, y - 4), (x0 + L, y), (x0 + L / 2, y + 3)], col)
+c.circ(8, FL - 24, 50, PALE); c.circ(8, FL - 24, 38, Y); c.circ(8, FL - 24, 26, OR); c.circ(8, FL - 24, 19, R)
 for k in range(11): x, y = 40 + k * 11, 58 + abs(k - 5) * 7; c.line([(x - 4, y - 2), (x, y), (x + 4, y - 2.5)], K, 1.0)
 # ---- the mound: turf, clay cap, layered stone and red earth
 XS = list(range(-8, 412, 4))
@@ -24,7 +24,7 @@ for i in range(1, 16):                                        # tip lines of the
     if i % 4 == 0:
         for (x, y) in pts[::2]:
             if y < GL - 6: c.poly(blob(x, y, rnd.uniform(3, 5.5), rnd.uniform(2, 3.4), rnd, 0.3, 9), rnd.choice([GREY, WH, ICE]), K, 0.5)
-    else: c.line([p for p in pts if p[1] < GL - 3], DR if i % 2 else OR, 0.7 if i % 2 else 0.5)
+    else: c.line([p for p in pts if p[1] < GL - 3], K if i % 2 else OR, 0.5 if i % 2 else 0.9)
 for _ in range(360):
     x = rnd.uniform(0, 400); y = rnd.uniform(dome(x) + 12, GL - 4)
     if y > dome(x) + 12: c.line([(x, y), (x + rnd.uniform(3, 7), y + rnd.uniform(-1, 1))], rnd.choice([DR, DR, OR, K]), 0.6)
@@ -40,7 +40,7 @@ for i in range(9):
 c.poly([(-8, GL - 3), (410, GL - 3), (410, GL + 3), (-8, GL + 3)], G, K, 0.6)
 for x in range(0, 400, 3): c.line([(x, GL - 2), (x + rnd.uniform(-2, 2), GL - rnd.uniform(4, 9))], rnd.choice([G, WH, mix(G, K, 0.4)]), 0.6)
 # ---- the built stonework: passage walls and lintels, the corbelled chamber, a cell beyond
-PX0, PX1 = 30, 226; CX0, CX1 = 226, 316; PH = 30             # passage runs x 30..226, chamber 226..316
+PX0, PX1 = 54, 226; CX0, CX1 = 226, 316; PH = 30             # passage runs x 30..226, chamber 226..316
 def slab(pts, col=GREY):
     c.poly(pts, col, K, 0.8)
     (x0, y0), (x1, y1) = pts[0], pts[2]
@@ -53,7 +53,7 @@ while x < PX1:                                                # roof lintels and
     slab([(x, FL), (x + w, FL), (x + w - 1, FL + rnd.uniform(5, 8)), (x + 1, FL + rnd.uniform(5, 8))], ICE)
     c.line([(x + w, FL - PH + 1), (x + w, FL - 1)], DB, 0.6)                                       # joints of the far wall, dim
     x += w
-steps = 13; CT = 196                                          # corbel vault: each course oversails the last
+steps = 10; CT = 232                                          # corbel vault: each course oversails the last
 c.poly([(CX0, FL)] + [(CX0 + (i / steps) ** 1.5 * 34, FL - 46 - (FL - 46 - CT) * i / steps) for i in range(steps + 1)] + [(CX1 - (i / steps) ** 1.5 * 34, FL - 46 - (FL - 46 - CT) * i / steps) for i in range(steps, -1, -1)] + [(CX1, FL)], K)
 for i in range(steps):
     y0 = FL - 46 - (FL - 46 - CT) * i / steps; y1 = FL - 46 - (FL - 46 - CT) * (i + 1) / steps
@@ -70,7 +70,7 @@ x = CX0
 while x < CX1 + 60: w = rnd.uniform(16, 26); slab([(x, FL), (x + w, FL), (x + w - 1, FL + 7), (x + 1, FL + 7)], ICE); x += w
 for bx, by in ((CX1 + 22, FL - 3), (CX1 + 30, FL - 2), (CX1 + 38, FL - 4)): c.ell(bx, by, 4.5, 1.6, rnd.uniform(-.3, .3), WH)   # what was laid there
 c.circ(CX1 + 44, FL - 4, 3.6, WH); c.circ(CX1 + 45.4, FL - 4.6, 0.9, K)
-for kx in (-2, 14, 384, 398): slab([(kx, GL + 2), (kx + 13, GL + 2), (kx + 11, GL - 15), (kx + 2, GL - 17)], ICE)   # kerb
+for kx in (36, 392): slab([(kx, GL + 2), (kx + 13, GL + 2), (kx + 11, GL - 15), (kx + 2, GL - 17)], ICE)   # kerb
 slab([(PX0 - 8, FL), (PX0 + 3, FL), (PX0 + 2, FL - PH - 10), (PX0 - 7, FL - PH - 6)], WH)             # portal stones
 # ---- the beam
 c.poly([(PX0 - 30, FL - 30), (PX0, FL - PH + 2), (CX1, FL - 34), (CX1, FL - 6), (PX0, FL - 12), (PX0 - 30, FL - 8)], Y)
@@ -81,14 +81,12 @@ for r in (4, 9, 14): c.line([(CX1 + 6 + r * 0.4 * math.cos(a), FL - 21 + r * mat
 c.poly([(CX1, FL - 36), (CX1 + 13, FL - 36), (CX1 + 13, FL - 4), (CX1, FL - 4)], Y, K, 0.8)
 for r in (4, 8, 12): c.line([(CX1 + 6.5 + r * 0.42 * math.cos(a), FL - 20 + r * math.sin(a)) for a in [k * 0.3 for k in range(22)]], R, 0.9)
 # watchers: two in the chamber keeping out of the light, one coming up the passage, others outside
-for px, h, arm in ((CX0 + 18, 26, 0), (CX1 - 30, 30, 1), (CX0 + 34, 17, 0)):
+for px, h, arm in ((CX0 + 18, 33, 0), (CX1 - 30, 38, 1), (CX0 + 36, 21, 0)):
     person(c, px, FL - (0 if h > 20 else 0), h, DB, skin=DB, arm=arm, line=ICE)
     c.line([(px - h * 0.17, FL - h * 0.8), (px - h * 0.24, FL - h * 0.3)], Y, 0.8); c.circ(px - h * 0.05, FL - h * 0.9, h * 0.06, OR)
-lantern(c, CX1 - 16, FL - 34, 1.2, glow=DR)
-c.line([(CX1 - 16, FL - 47), (CX1 - 20, FL - 52)], ICE, 0.6)
-person(c, 120, FL, 20, K, arm=0)
-for px, h, coat in ((6, 30, K), (-3, 24, B)): person(c, px + 10, GL - 2, h, coat, hat=R)
-c.line([(0, GL + 1), (26, GL + 1)], Y, 1.6)
+lantern(c, CX1 - 14, FL - 52, 1.4, glow=DR)
+person(c, 130, FL, 22, K, arm=0)
+for px, h, coat in ((10, 34, K), (-2, 26, K), (22, 20, K)): person(c, px + 10, GL - 2, h, coat, hat=R)
 # on top: a wind-bent thorn, sheep, hoar
 tx = 300; ty = dome(tx)
 tr = smooth([(tx, ty), (tx + 3, ty - 16), (tx + 12, ty - 28), (tx + 30, ty - 36)], 6); c.taper(tr, 4, 1.2, K)

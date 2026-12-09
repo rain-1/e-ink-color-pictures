@@ -47,13 +47,22 @@ c.poly([(-5, 610)] + [(x, gy(x) - 22 + 5 * math.sin(x * 0.05)) for x in range(-5
 for _ in range(170):
     x = random.uniform(-10, 400); y = gy(x) - 50 + random.uniform(0, 30); L = random.uniform(10, 40)
     c.line([(x, y), (x + L, y + random.uniform(-2, 2))], random.choice([WH, WH, PALE]), 0.6)
-FIG = [(42, 56, "child"), (92, 78, "boy"), (140, 76, "girl"), (188, 80, "boy"), (236, 78, "girl"), (284, 76, "girl"), (340, 88, "lucia")]
+FIG = [(42, 56, "child"), (92, 78, "boy"), (140, 76, "girl"), (188, 80, "boy"), (236, 78, "girl"), (284, 76, "girl"), (334, 88, "lucia")]
 for x, h, kind in FIG:
     c.glow(x + h * 0.2, gy(x) - h * (0.62 if kind != "lucia" else 0.95), h * (0.85 if kind != "lucia" else 1.15), Y, 0.62)
     c.ell(x + h * 0.25, gy(x) + 6, h * 0.55, 7, 0, mix(Y, WH, 0.45))
 for _ in range(200):
     x = random.uniform(-10, 400); y = gy(x) + random.uniform(-4, 14); c.line([(x, y), (x + random.uniform(4, 12), y + random.uniform(-1, 1))], random.choice([ICE, B, PALE]), 0.5)
-spruce(-14, 520, 330, G, True, 12); spruce(418, 540, 380, G, True, 13)                           # the near pair, framing
+spruce(-14, 520, 330, G, True, 12); spruce(440, 540, 380, G, True, 13)                           # the near pair, framing
+# ---- two birches; the train passes in front of them
+for bx, bw in ((104, 15), (128, 8)):                                                           # birches
+    c.rect(bx, -5, bx + bw, 600, WH, K, 0.7)
+    for _ in range(int(90 * bw / 15)):
+        y = random.uniform(0, 598); x0 = bx + random.uniform(0, bw * 0.6); c.line([(x0, y), (x0 + random.uniform(2, bw * 0.5), y + random.uniform(-0.6, 0.6))], K, random.choice([0.6, 1.0, 1.6]))
+    c.line([(bx + bw - 2, 0), (bx + bw - 2, 598)], ICE, 1.2)
+    for y0, sg in ((250, 1), (300, -1), (220, -1), (350, 1), (120, 1), (160, -1), (70, 1)):
+        pts = [(bx + bw / 2 + sg * 46 * t, y0 - 38 * t + 16 * t * t) for t in [i / 8 for i in range(9)]]; c.taper(pts, 1.6, 0.5, K)
+        for p in pts[3::2]: c.line([p, (p[0] + sg * 8, p[1] + 10)], K, 0.45)
 # ---- the train
 def star(x, y, r, col, a=0.0):
     c.poly([(x + (r if i % 2 == 0 else r * 0.42) * math.sin(a + i * math.pi / 5), y - (r if i % 2 == 0 else r * 0.42) * math.cos(a + i * math.pi / 5)) for i in range(10)], col, K, 0.4)
@@ -62,7 +71,7 @@ def flame(x, y, s):
 def figure(x, h, kind, hair):
     y = gy(x) + 3; s = h / 78
     if kind == "child":
-        c.poly([(x - 0.2 * h, y), (x - 0.16 * h, y - 0.62 * h), (x + 0.16 * h, y - 0.62 * h), (x + 0.22 * h, y)], mix(K, WH, 0.0) if False else DB, K, 0.6)
+        c.poly([(x - 0.2 * h, y), (x - 0.16 * h, y - 0.62 * h), (x + 0.16 * h, y - 0.62 * h), (x + 0.22 * h, y)], DB, K, 0.6)
         c.line([(x - 0.17 * h, y - 0.36 * h), (x + 0.18 * h, y - 0.36 * h)], K, 1.6); c.rect(x - 0.03 * h, y - 0.4 * h, x + 0.03 * h, y - 0.32 * h, Y, K, 0.4)
         c.circ(x + 0.02 * h, y - 0.74 * h, 0.13 * h, SKIN, K, 0.5); c.circ(x + 0.08 * h, y - 0.75 * h, 0.9, K)
         c.poly([(x - 0.14 * h, y - 0.8 * h), (x + 0.16 * h, y - 0.8 * h), (x + 0.04 * h, y - 1.05 * h), (x - 0.2 * h, y - 1.12 * h), (x - 0.3 * h, y - 0.98 * h)], R, K, 0.6); c.circ(x - 0.3 * h, y - 0.97 * h, 2.6, WH, K, 0.4)
@@ -99,23 +108,21 @@ def figure(x, h, kind, hair):
 for (x, h, kind), hair in zip(FIG, (K, BR, Y, K, OR, BR, Y)): figure(x, h, kind, hair)
 # ---- foreground: drifts, hare and its tracks, birch, bullfinches, snow in the air
 c.poly([(-5, 610)] + [(x, 548 + 12 * math.sin(x * 0.017 + 2) + 6 * math.sin(x * 0.06)) for x in range(-5, 406, 5)] + [(405, 610)], WH)
-for _ in range(120):
+for _ in range(260):
     x = random.uniform(-10, 400); y = random.uniform(520, 600); L = random.uniform(10, 46)
     c.line([(x + L * t, y + 3 * math.sin(t * 3 + x)) for t in [i / 5 for i in range(6)]], random.choice([ICE, B, PALE]), 0.6)
 for i in range(13):                                                                            # hare tracks: two long, two short
     t = i / 12; x, y = 120 + 190 * t, 594 - 40 * t ** 0.8
     for dx, dy, r in ((0, 0, 1.3), (3.4, 1.4, 1.3), (-4, 3, 1.0), (-5.6, 0.4, 1.0)): c.ell(x + dx * (1.6 - 0.6 * t), y + dy, r * (1.6 - 0.6 * t), r * 0.7, 0, B)
-hx, hy = 322, 548
-c.ell(hx, hy, 11, 8, -0.2, WH, K, 0.7); c.circ(hx + 9, hy - 8, 5, WH, K, 0.7); c.ell(hx + 8, hy - 18, 2, 7.5, -0.15, WH, K, 0.6); c.ell(hx + 11.5, hy - 17, 2, 7, 0.2, WH, K, 0.6)
-c.circ(hx + 11, hy - 9, 0.9, K); c.circ(hx - 10, hy - 1, 3, WH, K, 0.5); c.ell(hx + 3, hy + 6, 6, 2.4, 0, WH, K, 0.5); c.line([(hx + 8, hy - 21), (hx + 8.5, hy - 25)], K, 1.2)
-for bx, bw in ((104, 15), (128, 8)):                                                           # birches
-    c.rect(bx, 180, bx + bw, 600, WH, K, 0.7)
-    for _ in range(int(60 * bw / 15)):
-        y = random.uniform(182, 598); x0 = bx + random.uniform(0, bw * 0.6); c.line([(x0, y), (x0 + random.uniform(2, bw * 0.5), y + random.uniform(-0.6, 0.6))], K, random.choice([0.6, 1.0, 1.6]))
-    c.line([(bx + bw - 2, 182), (bx + bw - 2, 598)], ICE, 1.2)
-    for y0, sg in ((250, 1), (300, -1), (220, -1), (350, 1)):
-        pts = [(bx + bw / 2 + sg * 46 * t, y0 - 38 * t + 16 * t * t) for t in [i / 8 for i in range(9)]]; c.taper(pts, 1.6, 0.5, K)
-        for p in pts[3::2]: c.line([p, (p[0] + sg * 8, p[1] + 10)], K, 0.45)
+hx, hy, q = 318, 556, 1.9
+c.ell(hx, hy, 11 * q, 8 * q, -0.2, WH, K, 0.8); c.circ(hx + 9 * q, hy - 8 * q, 5 * q, WH, K, 0.8); c.ell(hx + 8 * q, hy - 18 * q, 2 * q, 7.5 * q, -0.15, WH, K, 0.7); c.ell(hx + 11.5 * q, hy - 17 * q, 2 * q, 7 * q, 0.2, WH, K, 0.7)
+c.circ(hx + 11 * q, hy - 9 * q, 1.6, K); c.circ(hx - 10 * q, hy - 1 * q, 3 * q, WH, K, 0.6); c.ell(hx + 3 * q, hy + 6 * q, 6 * q, 2.4 * q, 0, WH, K, 0.6); c.line([(hx + 8 * q, hy - 23 * q), (hx + 8.5 * q, hy - 25.4 * q)], K, 2.2)
+c.arc(hx - 2, hy - 2, 9 * q, 2.2, 3.6, ICE, 1.0); c.arc(hx - 1, hy + 2, 12 * q, 0.4, 2.6, B, 0.7, ry=3 * q)
+for sx, sy, sh in ((46, 590, 70), (226, 600, 54), (386, 598, 64)): spruce(sx, sy, sh, G, True, 6)           # saplings
+for _ in range(90):                                                                            # dead grass through the snow
+    x = random.choice([random.gauss(170, 22), random.gauss(270, 16), random.gauss(350, 20), random.gauss(90, 14)]); y = random.uniform(560, 604); h = random.uniform(10, 30); b = random.uniform(-0.6, 0.6)
+    pts = [(x + b * h * t * t, y - h * t) for t in [i / 6 for i in range(7)]]; c.taper(pts, 0.9, 0.35, random.choice([OR, BR, mix(Y, K, 0.4), K]))
+    if random.random() < 0.3: c.circ(pts[-1][0], pts[-1][1], 1.3, BR)
 def finch(x, y, f=1):
     c.ell(x, y, 5.2, 4, 0, R, K, 0.5); c.circ(x + f * 3.6, y - 3.4, 3, K); c.poly([(x - f * 3, y - 2), (x - f * 10, y + 1.5), (x - f * 3, y + 2)], DB, K, 0.4); c.poly([(x + f * 6, y - 3.6), (x + f * 8.4, y - 3), (x + f * 6, y - 2.4)], K)
     c.ell(x - f * 1.5, y - 1.6, 3.6, 2, 0.2 * f, mix(K, B, 0.4)); c.circ(x + f * 4, y - 4, 0.5, WH)

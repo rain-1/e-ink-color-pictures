@@ -68,6 +68,10 @@ def setting(x, y, sgn, food):
     c.poly([(tx - 13, ty - 6), (tx + 13, ty - 6), (tx + 13, ty + 6), (tx - 13, ty + 6)], WH, K, 0.5); c.line([(tx - 8, ty - 1), (tx + 8, ty - 1)], B, 0.7); c.line([(tx - 5, ty + 2.5), (tx + 6, ty + 2.5)], B, 0.5)
 for i, (yy, fl, fr) in enumerate(((104, "grapes", "fish"), (300, "cake", "grapes"), (496, "peas", "cake"))):
     setting(62, yy, 1, fl); setting(338, yy, -1, fr)
+for x0, y0, a0, col in ((20, 170, 0.2, B), (392, 250, 2.8, Y), (0, 420, -0.3, WH), (400, 440, 3.4, G), (130, 0, 1.3, Y), (270, 600, -1.9, B)):
+    pts = []; x, y, a = x0, y0, a0
+    for i in range(150): a += 0.07 * math.sin(i * 0.19 + x0) + 0.16 * math.sin(i * 0.55); x += 1.9 * math.cos(a); y += 1.9 * math.sin(a); pts.append((x, y))
+    c.line([(px + 1, py + 1.5) for px, py in pts], DR, 2.2); c.line(pts, K, 3.0); c.line(pts, col, 2.0)
 # cake stand: a clock at five to midnight, one slice already gone
 KX, KY = 200, 300
 c.circ(KX + 3, KY + 4, 60, mix(K, WH, 0.3)); c.circ(KX, KY, 60, ST, K, 0.8); c.circ(KX, KY, 54, WH, K, 0.5)
@@ -111,15 +115,11 @@ def cracker(x, y, ang, col, band):
     for s in (-1, 1): c.poly([P(s * 13, -5), P(s * 17, -1.5), P(s * 26, -6.5), P(s * 26, 6.5), P(s * 17, 1.5), P(s * 13, 5)], col, K, 0.6); c.line([P(s * 17, -1.5), P(s * 17, 1.5)], K, 1.0)
     for u in (-8, 0, 8): c.line([P(u, -5), P(u, 5)], band, 1.6)
 cracker(110, 398, 0.5, Y, R); cracker(288, 200, -0.4, B, Y); cracker(306, 584, 0.2, WH, G); cracker(98, 14, -0.2, G, Y)
-for x0, y0, a0, col in ((20, 170, 0.2, B), (392, 250, 2.8, Y), (0, 420, -0.3, WH), (400, 440, 3.4, G), (130, 0, 1.3, Y), (270, 600, -1.9, B)):
-    pts = []; x, y, a = x0, y0, a0
-    for i in range(150): a += 0.07 * math.sin(i * 0.19 + x0) + 0.16 * math.sin(i * 0.55); x += 1.9 * math.cos(a); y += 1.9 * math.sin(a); pts.append((x, y))
-    c.line([(px + 1, py + 1.5) for px, py in pts], DR, 2.2); c.line(pts, K, 3.0); c.line(pts, col, 2.0)
 wx, wy = 296, 302                                                    # somebody's watch, put down open beside the plate
 c.line([polar(wx, wy - 14, 3 + i * 0.5, i * 0.5) for i in range(40)] + [(wx + 30, wy - 50)], GD, 1.0); c.circ(wx, wy - 15, 3.5, GD, K, 0.5)
 c.circ(wx, wy, 12, GD, K, 0.7); c.circ(wx, wy, 9.5, WH, K, 0.4); [c.line([polar(wx, wy, 7.5, k * 0.5236), polar(wx, wy, 9, k * 0.5236)], K, 0.5) for k in range(12)]
 c.line([(wx, wy), (wx - 0.5, wy - 5)], K, 0.9); c.line([(wx, wy), polar(wx, wy, 7.5, -math.pi / 2 - 0.5)], K, 0.6)
-c.hourglass(110, 300, 30, BR, WH, Y, 1.35)
+c.hourglass(124, 262, 26, K, WH, B, 0.3)
 for _ in range(330):                                                 # confetti
     x, y = rnd.uniform(0, 400), rnd.uniform(0, 600); col = rnd.choice([Y, WH, B, G, Y, WH, PK])
     if rnd.random() < 0.5: c.circ(x, y, rnd.uniform(1.0, 1.9), col)
